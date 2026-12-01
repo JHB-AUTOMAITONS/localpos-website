@@ -33,6 +33,14 @@ export const BLOG_META: BlogPostMeta[] = [
     readingMinutes: 11,
     excerpt: 'The most common billing errors in retail shops, what they cost, and a practical plan to reduce them: better product data, barcode billing, a daily reconciliation routine and retail billing software.',
     tint: 'coral',
+    image: {
+      src: '/blog/retail-billing-software-reduce-billing-errors.webp',
+      alt: 'Retail billing software correcting a wrong item price on a shop bill, with a day-end check of cash, UPI and card totals',
+      title: 'Retail Billing Software: Reduce Billing Errors and Improve Daily Sales Accuracy',
+      caption: 'Retail billing software calculates the bill from saved prices and compares daily collections with recorded sales.',
+      width: 1600,
+      height: 900
+    },
     relatedFeatures: [ 'pos-billing-software', 'barcode-billing-software', 'inventory-management-software', 'payment-management-software', 'sales-reporting-software' ]
   },
   {
