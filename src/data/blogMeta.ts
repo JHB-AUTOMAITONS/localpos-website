@@ -35,7 +35,7 @@ export const BLOG_META: BlogPostMeta[] = [
     tint: 'coral',
     image: {
       src: '/blog/retail-billing-software-reduce-billing-errors.webp',
-      alt: 'Retail billing software correcting a wrong item price on a shop bill, with a day-end check of cash, UPI and card totals',
+      alt: 'Shop bill with a wrong item price corrected by retail billing software, plus a day-end check of cash, UPI and card totals',
       title: 'Retail Billing Software: Reduce Billing Errors and Improve Daily Sales Accuracy',
       caption: 'Retail billing software calculates the bill from saved prices and compares daily collections with recorded sales.',
       width: 1600,
