@@ -6,6 +6,43 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'supermarket-pos-software',
+    keyword: 'supermarket POS software',
+    secondary: [
+      'supermarket billing software',
+      'grocery store POS software',
+      'grocery billing software',
+      'supermarket billing system',
+      'POS system for supermarkets',
+      'supermarket inventory management software',
+      'barcode billing software',
+      'grocery inventory management',
+      'retail POS software',
+      'supermarket stock management',
+      'multi-counter billing software',
+      'GST billing software for supermarkets',
+      'supermarket management system',
+      'grocery shop billing software'
+    ],
+    title: 'Supermarket POS Software: Essential Features for Modern Grocery Stores',
+    seoTitle: 'Supermarket POS Software: Key Features for Grocery Stores',
+    seoDescription: 'Supermarket POS software explained: barcode billing, stock, GST invoices, multi-counter control and how to choose the right system for your grocery store.',
+    category: 'Industry Guides',
+    date: '2026-12-02',
+    readingMinutes: 12,
+    excerpt: 'What supermarket POS software does, the 12 features grocery stores should look for, how a normal day runs on it, and how to choose a system that fits your counters, stock and billing.',
+    tint: 'sky',
+    image: {
+      src: '/blog/supermarket-pos-software.webp',
+      alt: 'Supermarket POS software checkout screen showing a scanned grocery bill, payment split and counter-wise sales',
+      title: 'Supermarket POS Software: Essential Features for Modern Grocery Stores',
+      caption: 'Supermarket POS software connects barcode billing, payments, stock and counter-wise sales reports.',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'pos-billing-software', 'barcode-billing-software', 'inventory-management-software', 'gst-billing-software', 'sales-reporting-software' ]
+  },
+  {
     slug: 'retail-billing-software-reduce-billing-errors',
     keyword: 'retail billing software',
     secondary: [
