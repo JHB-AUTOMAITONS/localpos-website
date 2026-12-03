@@ -32,6 +32,14 @@ export const BLOG_META: BlogPostMeta[] = [
     excerpt: 'How grocery shop management software helps Sri Lankan shop owners with billing, stock, suppliers and daily reports, what features to look for, and the LKR and VAT questions to settle before you buy.',
     tint: 'sky',
     language: 'en-LK',
+    image: {
+      src: '/blog/grocery-shop-management-software-sri-lanka.webp',
+      alt: 'Grocery shop management software showing a sales invoice, barcode scan and daily stock and supplier summary for a Sri Lankan grocery shop',
+      title: 'Grocery Shop Management Software: A Complete Guide for Sri Lankan Business Owners',
+      caption: 'Grocery shop management software connects billing, barcode scanning, stock and supplier purchases (illustration with sample data).',
+      width: 1600,
+      height: 900
+    },
     relatedFeatures: [ 'pos-billing-software', 'inventory-management-software', 'barcode-billing-software', 'purchase-management-software', 'sales-reporting-software' ]
   },
   {
