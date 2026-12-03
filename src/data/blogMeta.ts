@@ -6,6 +6,35 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'grocery-shop-management-software-sri-lanka',
+    keyword: 'grocery shop management software',
+    secondary: [
+      'grocery shop software',
+      'grocery store management software',
+      'grocery billing software',
+      'grocery POS software',
+      'grocery inventory management software',
+      'grocery shop billing system',
+      'supermarket management software',
+      'retail shop management software',
+      'grocery stock management',
+      'software for grocery shops in Sri Lanka',
+      'grocery barcode billing system',
+      'grocery supplier management',
+      'small grocery shop software'
+    ],
+    title: 'Grocery Shop Management Software: A Complete Guide for Sri Lankan Business Owners',
+    seoTitle: 'Grocery Shop Management Software: Guide for Sri Lanka',
+    seoDescription: 'Grocery shop management software explained for Sri Lankan owners: billing, stock, suppliers, reports, LKR and VAT checks, plus a checklist to choose well.',
+    category: 'Industry Guides',
+    date: '2026-12-03',
+    readingMinutes: 13,
+    excerpt: 'How grocery shop management software helps Sri Lankan shop owners with billing, stock, suppliers and daily reports, what features to look for, and the LKR and VAT questions to settle before you buy.',
+    tint: 'sky',
+    language: 'en-LK',
+    relatedFeatures: [ 'pos-billing-software', 'inventory-management-software', 'barcode-billing-software', 'purchase-management-software', 'sales-reporting-software' ]
+  },
+  {
     slug: 'supermarket-pos-software',
     keyword: 'supermarket POS software',
     secondary: [
