@@ -6,6 +6,33 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'e-invoicing-singapore-guide',
+    keyword: 'e-invoicing Singapore',
+    secondary: [
+      'e invoicing Singapore',
+      'InvoiceNow Singapore',
+      'electronic invoicing Singapore',
+      'Peppol Singapore',
+      'Peppol e-invoicing',
+      'digital invoicing Singapore',
+      'GST InvoiceNow requirement',
+      'Singapore tax invoice',
+      'GST invoice Singapore',
+      'e-invoice software Singapore',
+      'electronic invoice system'
+    ],
+    title: 'E-Invoicing Singapore: A Complete Guide for Small Business Owners',
+    seoTitle: 'E-Invoicing Singapore: A Complete Guide for Small Businesses',
+    seoDescription: 'E-invoicing Singapore explained: what InvoiceNow and Peppol are, who must comply under IRAS GST rules and dates, and how small businesses can get ready.',
+    category: 'GST & Compliance',
+    date: '2026-12-04',
+    readingMinutes: 12,
+    excerpt: 'E-invoicing Singapore businesses are being asked to adopt means sending invoices as structured data, not PDFs. Learn how InvoiceNow and Peppol work, what the IRAS phase dates mean for GST-registered firms, how e-invoices differ from PDFs, and how small businesses can prepare.',
+    tint: 'sky',
+    language: 'en-SG',
+    relatedFeatures: [ 'sales-management-software', 'payment-management-software', 'customer-management-software-for-small-business', 'sales-reporting-software' ]
+  },
+  {
     slug: 'grocery-shop-management-software-sri-lanka',
     keyword: 'grocery shop management software',
     secondary: [
