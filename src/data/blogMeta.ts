@@ -6,6 +6,35 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'wholesale-billing-software',
+    keyword: 'wholesale billing software',
+    secondary: [
+      'wholesale stock management software',
+      'GST billing software for wholesalers',
+      'distributor billing software',
+      'wholesale invoice software',
+      'B2B billing software',
+      'billing software for wholesalers'
+    ],
+    title: 'Wholesale Billing Software: A Complete Guide for Distributors',
+    seoTitle: 'Wholesale Billing Software: A Complete Guide for Distributors',
+    seoDescription: 'Discover how wholesale billing software helps distributors manage invoices, GST billing, bulk orders, stock and daily business operations efficiently.',
+    category: 'Industry Guides',
+    date: '2026-12-07',
+    readingMinutes: 12,
+    excerpt: 'What wholesale billing software is, how it works, the ten features distributors should check, how to choose and avoid common mistakes, and how LocalPOS fits Indian wholesale and distribution businesses.',
+    tint: 'brand',
+    image: {
+      src: '/blog/wholesale-billing-software.webp',
+      alt: 'Wholesale billing software for distributors managing invoices and bulk orders',
+      title: 'Wholesale Billing Software: A Complete Guide for Distributors',
+      caption: 'Wholesale billing software links invoices, bulk orders and stock for distributors (illustration with sample data).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'gst-billing-software', 'inventory-management-software', 'purchase-management-software', 'sales-management-software', 'customer-management-software-for-small-business' ]
+  },
+  {
     slug: 'e-invoicing-singapore-guide',
     keyword: 'e-invoicing Singapore',
     secondary: [
