@@ -6,6 +6,44 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'business-billing-software',
+    keyword: 'business billing software',
+    secondary: [
+      'business billing software in India',
+      'billing software for businesses',
+      'business billing system',
+      'billing software for small business',
+      'business invoice software',
+      'online billing software',
+      'GST billing software',
+      'GST invoice software',
+      'retail billing software',
+      'automated billing software',
+      'billing management software',
+      'billing and inventory software',
+      'billing software for shops',
+      'billing software for traders',
+      'billing software for SMEs'
+    ],
+    title: 'Business Billing Software: How to Simplify Daily Billing Operations',
+    seoTitle: 'Business Billing Software: Simplify Daily Billing',
+    seoDescription: 'Discover how business billing software simplifies invoicing, GST billing, sales records and daily billing operations for Indian businesses.',
+    category: 'Billing',
+    date: '2026-12-08',
+    readingMinutes: 11,
+    excerpt: 'What business billing software is, how it simplifies daily invoicing, GST billing, payments and sales records, the ten features to look for, how to choose in India, and how LocalPOS fits.',
+    tint: 'brand',
+    image: {
+      src: '/blog/business-billing-software.webp',
+      alt: 'Business billing software for simplifying daily business billing operations',
+      title: 'Business Billing Software: How to Simplify Daily Billing Operations',
+      caption: 'Business billing software brings invoices, payments and stock into one screen (illustration with sample data).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'pos-billing-software', 'gst-billing-software', 'inventory-management-software', 'payment-management-software', 'sales-reporting-software' ]
+  },
+  {
     slug: 'wholesale-billing-software',
     keyword: 'wholesale billing software',
     secondary: [
