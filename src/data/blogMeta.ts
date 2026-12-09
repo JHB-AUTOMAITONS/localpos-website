@@ -6,6 +6,39 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'pos-system-for-small-businesses',
+    keyword: 'POS system for small businesses',
+    secondary: [
+      'POS software for small businesses',
+      'retail POS system',
+      'POS software in India',
+      'billing and inventory software',
+      'retail billing software',
+      'GST POS billing software',
+      'digital billing system',
+      'inventory management POS software',
+      'affordable POS software for small business',
+      'best POS system for small businesses'
+    ],
+    title: 'POS System for Small Businesses in India: A Complete Guide',
+    seoTitle: 'POS System for Small Businesses in India: A Complete Guide',
+    seoDescription: 'Explore how a POS system for small businesses in India simplifies billing, inventory, sales tracking and daily retail operations.',
+    category: 'Billing',
+    date: '2026-12-09',
+    readingMinutes: 13,
+    excerpt: 'What a POS system for small businesses is, how it works, the ten features to look for, costs, common mistakes, how to choose in India, and how LocalPOS fits.',
+    tint: 'brand',
+    image: {
+      src: '/blog/pos-system-for-small-businesses.webp',
+      alt: 'POS system for small businesses in India managing retail billing and sales',
+      title: 'POS System for Small Businesses in India: A Complete Guide',
+      caption: 'A POS system links billing, payments and stock at a small shop counter (illustration with sample data).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'pos-billing-software', 'gst-billing-software', 'inventory-management-software', 'barcode-billing-software', 'multi-store-management-software' ]
+  },
+  {
     slug: 'business-billing-software',
     keyword: 'business billing software',
     secondary: [
