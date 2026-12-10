@@ -6,6 +6,43 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'supplier-management-software',
+    keyword: 'supplier management software',
+    secondary: [
+      'supplier management software in India',
+      'vendor management software',
+      'supplier management system',
+      'vendor management system',
+      'supplier database management',
+      'supplier relationship management',
+      'purchase management software',
+      'purchase order management software',
+      'supplier payment tracking',
+      'vendor management for small businesses',
+      'supplier management for retailers',
+      'supplier management for distributors',
+      'supplier performance management',
+      'supplier inventory management'
+    ],
+    title: 'Supplier Management Software: How to Manage Vendors Efficiently',
+    seoTitle: 'Supplier Management Software: Manage Vendors Efficiently',
+    seoDescription: 'Discover how supplier management software helps businesses organise vendor records, manage purchases, track supplier performance and improve procurement operations.',
+    category: 'Industry Guides',
+    date: '2026-12-10',
+    readingMinutes: 12,
+    excerpt: 'What supplier management software is, how it works, the ten features to look for, how to choose in India, common mistakes, and how LocalPOS handles purchases, supplier bills and balances.',
+    tint: 'brand',
+    image: {
+      src: '/blog/supplier-management-software.webp',
+      alt: 'Supplier management software for organising vendors and business purchases',
+      title: 'Supplier Management Software: How to Manage Vendors Efficiently',
+      caption: 'Supplier management software links supplier records, purchase orders and received stock (illustration with sample data).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'purchase-management-software', 'inventory-management-software', 'payment-management-software', 'sales-reporting-software', 'multi-store-management-software' ]
+  },
+  {
     slug: 'pos-system-for-small-businesses',
     keyword: 'POS system for small businesses',
     secondary: [
