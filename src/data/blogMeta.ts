@@ -6,6 +6,48 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'purchase-return-management',
+    keyword: 'purchase return management',
+    secondary: [
+      'purchase return management in India',
+      'purchase return process',
+      'purchase return procedure',
+      'supplier return management',
+      'supplier goods return',
+      'purchase return software',
+      'purchase return system',
+      'purchase return entry',
+      'purchase return in inventory management',
+      'purchase return accounting',
+      'purchase return note',
+      'debit note for purchase return',
+      'supplier return process',
+      'damaged goods return to supplier',
+      'purchase return inventory adjustment',
+      'goods return management',
+      'purchase management software',
+      'supplier management software',
+      'purchase stock adjustment'
+    ],
+    title: 'Purchase Return Management: How to Manage Supplier Returns',
+    seoTitle: 'Purchase Return Management: How to Manage Supplier Returns',
+    seoDescription: 'Learn how purchase return management helps businesses handle damaged goods, supplier returns, debit notes and inventory adjustments efficiently.',
+    category: 'Inventory',
+    date: '2026-12-11',
+    readingMinutes: 13,
+    excerpt: 'How purchase return management works: the eight-step supplier return process, inventory effects, debit and credit notes under GST, common mistakes, software features, and what LocalPOS covers.',
+    tint: 'brand',
+    image: {
+      src: '/blog/purchase-return-management.webp',
+      alt: 'Purchase return management for tracking damaged goods and supplier returns',
+      title: 'Purchase Return Management: How to Manage Supplier Returns',
+      caption: 'Staff inspect damaged cartons and record the supplier return before stock is adjusted (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'purchase-management-software', 'inventory-management-software', 'payment-management-software', 'sales-management-software', 'multi-store-management-software' ]
+  },
+  {
     slug: 'supplier-management-software',
     keyword: 'supplier management software',
     secondary: [
