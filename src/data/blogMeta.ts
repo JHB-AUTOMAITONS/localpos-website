@@ -6,6 +6,41 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'abc-analysis-in-inventory-management',
+    keyword: 'ABC analysis in inventory management',
+    secondary: [
+      'ABC inventory analysis',
+      'ABC analysis method',
+      'ABC inventory management',
+      'ABC classification of inventory',
+      'inventory classification methods',
+      'inventory control techniques',
+      'inventory management methods',
+      'inventory prioritisation',
+      'A category inventory',
+      'B category inventory',
+      'C category inventory',
+      'inventory management for small businesses'
+    ],
+    title: 'ABC Analysis in Inventory Management: How to Classify and Control Stock',
+    seoTitle: 'ABC Analysis in Inventory Management: A Practical Guide',
+    seoDescription: 'Learn ABC analysis in inventory management, how to classify A, B and C items, calculate inventory value and improve stock control with practical examples.',
+    category: 'Inventory',
+    date: '2026-12-14',
+    readingMinutes: 11,
+    excerpt: 'How ABC analysis ranks stock by annual consumption value: the A, B and C categories, the formulas, a worked ₹ example, its limits, and how inventory software supports the records behind it.',
+    tint: 'brand',
+    image: {
+      src: '/blog/abc-analysis-in-inventory-management.webp',
+      alt: 'ABC Analysis in Inventory Management showing A, B and C inventory classification',
+      title: 'ABC Analysis in Inventory Management: How to Classify and Control Stock',
+      caption: 'Few high-value A items, more B items and many low-value C items (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'inventory-management-software', 'purchase-management-software', 'sales-reporting-software', 'multi-store-management-software' ]
+  },
+  {
     slug: 'purchase-return-management',
     keyword: 'purchase return management',
     secondary: [

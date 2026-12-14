@@ -6,6 +6,143 @@ import { BLOG_META } from './blogMeta'
  * Titles, SEO fields, dates and cards live in blogMeta.ts. Add a post by adding an entry in both files.
  */
 const CONTENT: Record<string, BlogContent> = {
+  'abc-analysis-in-inventory-management': {
+    blocks: [
+      { type: 'p', text: 'A grocery store in Nagpur may stock 3,000 items, yet a handful of them, such as basmati rice, sunflower oil, toor dal and ghee, take most of the money spent on stock. Counting every matchbox as carefully as every rice bag wastes time, while watching the big items too loosely puts real cash at risk. **ABC analysis in inventory management** solves this by ranking items by annual consumption value, so the items that matter most get the closest attention and the rest get simpler controls.' },
+      { type: 'p', text: 'This guide explains the ABC analysis method step by step, with formulas and a worked ₹ example you can copy into a spreadsheet, and states what inventory software, including LocalPOS, can and cannot do.' },
+      { type: 'callout', title: 'How this guide treats LocalPOS', text: 'LocalPOS statements here come from its feature pages. They do not describe automatic ABC classification, ABC reports or AI-based predictions, so none is claimed.' },
+      { type: 'h2', text: 'What Is ABC Analysis in Inventory Management?' },
+      { type: 'p', text: '**ABC analysis in inventory management is an inventory classification method that ranks items by annual consumption value (annual usage quantity multiplied by unit cost) and sorts them into three groups: A for the highest-value items, B for medium-value items and C for the lowest-value items.** It is also called ABC inventory analysis or ABC classification of inventory, and it is one of the best-known inventory control techniques.' },
+      { type: 'p', text: 'A few items usually account for a large share of the value you move through a shop in a year, and many items account for only a small share. The more money an item represents, the more carefully it should be bought, counted and monitored. So A items get tight control, B items regular review and C items simple rules. ABC analysis is a form of inventory prioritisation: it does not say how much to order, only where to spend your management time. For the wider picture, see our [inventory management system guide](/blog/inventory-management-system/).' },
+      { type: 'h2', text: 'What Are the A, B and C Categories in ABC Inventory Analysis?' },
+      { type: 'p', text: '**The A, B and C categories group inventory by contribution to annual consumption value: A items contribute the most value from the fewest items, B items sit in the middle, and C items contribute the least value from the most items.**' },
+      { type: 'h3', text: 'A Category – High-Value Inventory' },
+      { type: 'p', text: 'A category inventory is usually a small proportion of items that accounts for a significant share of annual consumption value, such as rice, cooking oil and dal in a grocery shop. A items need close monitoring, careful purchasing decisions and frequent counts.' },
+      { type: 'h3', text: 'B Category – Medium-Value Inventory' },
+      { type: 'p', text: 'B category inventory represents a moderate share of value. A delay or an extra carton hurts less than for A items, so B items need regular monitoring and balanced purchasing: periodic reviews and sensible reorder levels.' },
+      { type: 'h3', text: 'C Category – Low-Value Inventory' },
+      { type: 'p', text: 'C category inventory is usually the largest group by item count but a small share of value, such as matchboxes, soap bars and low-priced snacks. These can often be managed with simpler controls: larger, less frequent orders and occasional counts. Simple does not mean ignored, as the limitations below show.' },
+      { type: 'table', caption: 'Illustrative category guidelines (not fixed rules)', head: ['Category', 'Typical share of items', 'Typical share of annual value', 'Control approach'], rows: [
+        ['A', 'About 20%', 'About 70%', 'Close monitoring, frequent review'],
+        ['B', 'About 30%', 'About 25%', 'Regular monitoring, balanced buying'],
+        ['C', 'About 50%', 'About 5%', 'Simple controls, periodic checks']
+      ] },
+      { type: 'p', text: 'These percentages are common illustrative guidelines, not fixed rules. The [ABC analysis article on Wikipedia](https://en.wikipedia.org/wiki/ABC_analysis) gives this split as an example and notes there are no fixed thresholds. Your classification depends on your business and your stock.' },
+      { type: 'h2', text: 'How Does the ABC Analysis Method Work?' },
+      { type: 'p', text: '**The ABC analysis method works in eight steps: list the items, collect annual usage, find unit costs, calculate annual consumption value, calculate each item’s share of the total, rank from highest to lowest, calculate the cumulative percentage and assign A, B and C.**' },
+      { type: 'ol', items: [
+        '**List all inventory items,** or one department at a time in a large shop.',
+        '**Collect annual usage or sales quantity** for the last 12 months, so seasonal peaks are included.',
+        '**Identify the unit cost.** Use what you pay the supplier, not the selling price.',
+        '**Calculate annual consumption value** with Formula 1 below.',
+        '**Calculate each item’s percentage of total value** with Formula 2 below.',
+        '**Rank items from highest to lowest value.**',
+        '**Calculate the cumulative value percentage** by adding each share to the running total down the list.',
+        '**Assign A, B and C** using cut-offs you choose, for example A up to 80% cumulative value, B up to 95% and C the rest.'
+      ] },
+      { type: 'callout', title: 'Formula 1: Annual consumption value', text: 'Annual Consumption Value = Annual Usage Quantity × Unit Cost. Example: 4,000 rice bags × ₹450 = ₹18,00,000.' },
+      { type: 'callout', title: 'Formula 2: Percentage of total inventory value', text: 'Percentage of Total Inventory Value = (Item’s Annual Consumption Value ÷ Total Annual Consumption Value) × 100. Example: (₹18,00,000 ÷ ₹62,36,000) × 100 = 28.86%.' },
+      { type: 'h2', text: 'ABC Analysis Example with a Practical Inventory Table' },
+      { type: 'p', text: 'A small kirana store reviews eight products over twelve months. Annual usage is the quantity sold, unit cost is the purchase price, and products are ranked by annual consumption value.' },
+      { type: 'table', caption: 'ABC analysis worked example (sample figures; total annual consumption value ₹62,36,000)', head: ['Product', 'Annual usage', 'Unit cost (₹)', 'Annual value (₹)', '% of total', 'Cumulative %', 'Category'], rows: [
+        ['Basmati rice (5 kg bag)', '4,000', '450', '18,00,000', '28.86%', '28.86%', 'A'],
+        ['Sunflower oil (1 L pouch)', '12,000', '120', '14,40,000', '23.09%', '51.96%', 'A'],
+        ['Toor dal (1 kg)', '9,000', '140', '12,60,000', '20.21%', '72.16%', 'A'],
+        ['Ghee (1 L pack)', '1,200', '600', '7,20,000', '11.55%', '83.71%', 'B'],
+        ['Tea (500 g pack)', '3,000', '220', '6,60,000', '10.58%', '94.29%', 'B'],
+        ['Biscuits (family pack)', '6,000', '30', '1,80,000', '2.89%', '97.18%', 'C'],
+        ['Laundry soap bar', '8,000', '12', '96,000', '1.54%', '98.72%', 'C'],
+        ['Matchbox (pack of 10)', '10,000', '8', '80,000', '1.28%', '100.00%', 'C'],
+        ['Total', '', '', '62,36,000', '100.00%', '', '']
+      ] },
+      { type: 'p', text: 'The cut-offs are A up to 80% of cumulative value, B up to 95% and C the remainder. Rice, oil and dal reach 72.16%; adding ghee would reach 83.71%, past the A limit, so ghee starts category B. Tea takes the total to 94.29%, still B. Biscuits, soap and matchboxes together make up only 5.71% of value, so they are C. Cumulative figures use unrounded values.' },
+      { type: 'p', text: '**Products are not labelled by selling price.** Ghee has the highest unit cost (₹600) yet is category B because only 1,200 packs are used a year. Sunflower oil costs just ₹120 but is category A because 12,000 pouches are used. Annual usage value, combining quantity and cost, decides the category. Here A holds 3 of 8 items only because the list is short; in a shop with thousands of items, A is typically a much smaller share of the list.' },
+      { type: 'h2', text: 'How to Implement ABC Analysis in a Retail Business' },
+      { type: 'p', text: '**To implement ABC analysis, take 12 months of sales quantities and current purchase costs, calculate annual consumption value, rank the list, set your cut-offs and attach a routine to each category.** A spreadsheet is enough to start. A common routine is weekly counts for A items, monthly for B and quarterly for C. In different businesses:' },
+      { type: 'ul', items: [
+        '**Grocery shops:** staples like rice, oil, dal and sugar usually dominate value, so check those shelves often. Review seasonal festival lines separately.',
+        '**Supermarkets:** run the analysis within each department (dairy, packaged food, household) so categories stay meaningful.',
+        '**Wholesale businesses:** carton and truckload buying means a wrong A-item order ties up a lot of cash, so review quantities and terms before big purchases.',
+        '**Medical stores:** value ranking helps, but expiry and critical medicines need separate rules. See our [pharmacy inventory management guide](/blog/pharmacy-inventory-management/).',
+        '**Jewellery stores:** a few high-value pieces can dominate stock value and need frequent counts. See our [jewellery inventory management guide](/blog/jewellery-inventory-management-software/).',
+        '**General retail shops:** in apparel, hardware or electronics, rank by annual value but keep size, colour and season in mind.'
+      ] },
+      { type: 'p', text: 'Count A items first when you reconcile; our [stock reconciliation guide](/blog/stock-reconciliation-retail-shop/) shows how.' },
+      { type: 'h2', text: 'Benefits of ABC Inventory Analysis for Stock Control' },
+      { type: 'ul', items: [
+        '**Better inventory prioritisation:** you know which items deserve attention first.',
+        '**Improved purchasing decisions:** high-value orders are checked against actual sales.',
+        '**Better control over high-value items:** A items are counted and reviewed more often.',
+        '**Reduced unnecessary stock investment:** you can see where you overbuy.',
+        '**More focused stock monitoring:** staff time goes where it matters most.',
+        '**Improved working capital management:** you can see where money is tied up.',
+        '**Better inventory planning:** categories give a base for reorder levels and count schedules.'
+      ] },
+      { type: 'p', text: 'These are possible benefits, not guaranteed results; outcomes depend on data quality and consistent routines.' },
+      { type: 'h2', text: 'Limitations of ABC Inventory Analysis' },
+      { type: 'ul', items: [
+        '**It focuses primarily on consumption value,** not margin or customer expectations.',
+        '**Low-value items can still be operationally important.** A missing C item can stop a sale or a repair.',
+        '**Demand fluctuations can change categories.** A category C item this year may be A next year.',
+        '**Seasonal products need extra consideration,** since festival or monsoon items may look small over a year.',
+        '**It does not independently account for expiry, lead time or criticality.**',
+        '**It needs accurate inventory and cost data.** Wrong costs or unrecorded sales give wrong categories.'
+      ] },
+      { type: 'h2', text: 'ABC Analysis vs Other Inventory Management Methods' },
+      { type: 'p', text: '**ABC analysis, FIFO, just-in-time and VED analysis answer different questions, so they are not interchangeable.** ABC ranks items by value, FIFO decides which stock is sold first, just-in-time decides when goods arrive, and VED ranks items by criticality.' },
+      { type: 'table', caption: 'ABC analysis compared with other inventory methods', head: ['Method', 'What it is designed to achieve', 'Basis', 'Where it is useful'], rows: [
+        ['ABC analysis', 'Prioritises control effort across items', 'Annual consumption value', 'Shops and warehouses with many items of differing value'],
+        ['FIFO (first in, first out)', 'Sells or issues the oldest stock first', 'Order of receipt', 'Goods with shelf life, such as food and medicines'],
+        ['Just-in-time (JIT)', 'Keeps stock low by receiving goods close to when needed', 'Demand timing and supplier reliability', 'Predictable demand and dependable, quick suppliers'],
+        ['VED analysis', 'Ensures vital items are never out of stock', 'Criticality: Vital, Essential, Desirable', 'Medicines and spares where a stock-out causes serious harm']
+      ] },
+      { type: 'p', text: 'A medical store may rank medicines by value with ABC, sell earliest-expiry batches first with FIFO, and mark life-saving drugs as vital under VED. For what happens when buying outruns selling, see our [dead stock guide](/blog/how-to-reduce-dead-stock-in-a-retail-shop/).' },
+      { type: 'h2', text: 'How Inventory Management Software Helps with ABC-Based Stock Control' },
+      { type: 'p', text: '**Inventory management software supports ABC-based stock control by keeping the data behind it, such as quantities sold, purchase costs and current stock, accurate and easy to retrieve.** Our guides to [inventory keeping software](/blog/inventory-keeping-software/) and [cloud stock management software](/blog/cloud-stock-management-software/) explain what to look for.' },
+      { type: 'p', text: 'LocalPOS is billing and business management software for Indian businesses. According to its feature pages, it provides:' },
+      { type: 'ul', items: [
+        '**Stock that follows sales and purchases,** with each bill reducing stock and each purchase receipt raising it, through [inventory management software](/features/inventory-management-software/).',
+        '**Low-stock alerts** against a minimum you set for each item, useful for the tight reorder levels A items need, plus stock adjustments with reasons and stock value at cost and selling price.',
+        '**Purchase records** in [purchase management software](/features/purchase-management-software/): orders, supplier bills, returns and price history, which helps keep unit costs correct.',
+        '**Sales reports** in [sales reporting software](/features/sales-reporting-software/): item and category reports showing best sellers and slow movers, filters by date, item and store, and downloads.',
+        '**Multi-store visibility** in [multi store management software](/features/multi-store-management-software/): separate stock per store, store-wise and combined reports and stock transfers. See also [managing stock across shop branches](/blog/how-to-manage-stock-across-multiple-shop-branches/).'
+      ] },
+      { type: 'callout', title: 'Tracking is not automatic classification', text: 'LocalPOS keeps the records an ABC analysis needs. Its pages do not describe automatic ABC classification or ABC category reports, so you would rank items yourself, for example by downloading item reports into a spreadsheet. Confirm which report fields are available in a demo.' },
+      { type: 'h2', text: 'Common ABC Inventory Analysis Mistakes to Avoid' },
+      { type: 'ol', items: [
+        '**Using incorrect unit costs.** Use current purchase cost, not an old rate or the selling price.',
+        '**Ignoring annual usage quantity.** Cost alone does not show how much money an item takes.',
+        '**Classifying products only by price.** Expensive, slow items may be B or C, as ghee was.',
+        '**Not updating classifications.** Review on a fixed schedule, as demand and prices change.',
+        '**Ignoring seasonal demand.** Check seasonal lines separately.',
+        '**Treating all C-category items as unimportant.** Low value does not mean low impact on customers.',
+        '**Ignoring critical low-cost products.** A cheap part or medicine that stops a sale needs its own rule, for example through VED analysis.'
+      ] },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'ABC analysis in inventory management points your limited time at the stock that holds the most money. By sorting items into A, B and C by annual consumption value, you match the level of control to the value at stake. It works best with accurate stock records, correct costs and a regular review, and should be combined with checks for expiry, seasonality and criticality. Inventory management software can support it by keeping stock, purchase and sales records in one place.' },
+      { type: 'p', text: 'To see how that works in a real shop, you can [book a free LocalPOS demo](/book-a-demo/), check the [pricing page](/pricing/) or [contact the team](/contact-us/).' },
+      { type: 'h2', text: 'Key Takeaways' },
+      { type: 'ul', items: [
+        'ABC analysis ranks items by annual consumption value (annual usage × unit cost) into A, B and C.',
+        'A items are few but hold much of the value; percentages like 70/25/5 are illustrative, not fixed.',
+        'Classify by annual usage value, not selling price alone.',
+        'It does not cover expiry, lead time or criticality, so combine it with FIFO and VED where needed.',
+        'Software can maintain the data; LocalPOS does not claim automatic ABC classification.'
+      ] },
+      { type: 'h2', text: 'Frequently Asked Questions About ABC Analysis in Inventory Management' }
+    ],
+    faqTitle: 'Questions about ABC inventory analysis',
+    faqs: [
+      { q: 'What is ABC analysis in inventory management?', a: 'ABC analysis in inventory management ranks items by annual consumption value and sorts them into categories A, B and C. High-value items get close control, medium-value items regular review and low-value items simpler controls.' },
+      { q: 'What are the A, B and C categories in inventory?', a: 'Category A holds the few items that account for most annual consumption value. Category B holds medium-value items. Category C holds the many low-value items that together account for a small share. The split is a guideline, not a fixed rule.' },
+      { q: 'What is the 80/20 rule in ABC analysis?', a: 'The 80/20 rule, or Pareto principle, says roughly 80% of results come from 20% of causes. In inventory it suggests a small share of items often holds most of the value. ABC analysis refines this rule of thumb into three groups using cut-offs you choose.' },
+      { q: 'How do you calculate ABC inventory analysis?', a: 'Multiply each item’s annual usage by its unit cost, divide by the total and multiply by 100. Rank items from highest to lowest, add the cumulative percentage and assign A, B and C using your cut-offs, such as 80% and 95%.' },
+      { q: 'What is an example of ABC analysis?', a: 'In a kirana store, 4,000 bags of basmati rice at ₹450 give ₹18,00,000, or 28.86% of a ₹62,36,000 total. Rice, oil and dal reach 72.16% and are A. Ghee and tea are B; biscuits, soap and matchboxes are C.' },
+      { q: 'How often should a business review ABC inventory classification?', a: 'Many businesses review quarterly or half-yearly, and again after major changes in prices, suppliers or range. Seasonal or fast-changing businesses may review more often.' },
+      { q: 'What is the difference between ABC and VED analysis?', a: 'ABC analysis ranks items by annual consumption value, while VED ranks them by criticality: Vital, Essential or Desirable. A low-cost medicine can be category C in ABC but vital in VED, so pharmacies often use both.' },
+      { q: 'Is ABC analysis suitable for small businesses?', a: 'Yes. It needs only 12 months of sales quantities, purchase costs and a spreadsheet, and it shows a small shop which items to count and review most often. Accurate records and seasonal checks are still needed.' }
+    ]
+  },
   'purchase-return-management': {
     blocks: [
       { type: 'p', text: 'A distributor in Pune opens a carton of 48 steel flasks and finds 6 dented beyond sale. A grocery owner in Jaipur receives biscuits two weeks from expiry. A hardware dealer is billed ₹420 a unit when the agreed rate was ₹380. Each needs a supplier return, and each can quietly damage your books if handled by phone and a scribbled note. **Purchase return management** is the practice of recording, communicating and settling goods sent back to suppliers so that stock, purchase records and supplier balances stay accurate.' },
