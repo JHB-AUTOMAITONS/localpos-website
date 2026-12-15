@@ -6,6 +6,40 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'purchase-order-sample',
+    keyword: 'Purchase Order Sample',
+    secondary: [
+      'purchase order format',
+      'purchase order sample PDF',
+      'purchase order template',
+      'purchase order meaning',
+      'purchase order example',
+      'purchase order format for business',
+      'how to create a purchase order',
+      'purchase order details',
+      'purchase order process',
+      'purchase order vs invoice',
+      'purchase order generator'
+    ],
+    title: 'Purchase Order Sample: Format, Details and How to Create One',
+    seoTitle: 'Purchase Order Sample: Format, Details and Business Example',
+    seoDescription: 'Explore a purchase order sample, understand its essential details and learn how to create a professional purchase order for your business.',
+    category: 'Billing',
+    date: '2026-12-15',
+    readingMinutes: 11,
+    excerpt: 'A worked example PO in ₹ with checked totals, the details every order needs, the ten-step process, PO vs invoice vs requisition, common mistakes, and how to make one with a free generator.',
+    tint: 'gold',
+    image: {
+      src: '/blog/purchase-order-sample-format.webp',
+      alt: 'Purchase Order Sample showing a business purchase order format and essential details',
+      title: 'Purchase Order Sample: Format, Details and How to Create One',
+      caption: 'A purchase order on a business desk with a laptop, calculator and stock cartons (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'purchase-management-software', 'inventory-management-software', 'payment-management-software', 'multi-store-management-software' ]
+  },
+  {
     slug: 'abc-analysis-in-inventory-management',
     keyword: 'ABC analysis in inventory management',
     secondary: [

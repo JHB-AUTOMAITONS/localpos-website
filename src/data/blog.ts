@@ -6,6 +6,169 @@ import { BLOG_META } from './blogMeta'
  * Titles, SEO fields, dates and cards live in blogMeta.ts. Add a post by adding an entry in both files.
  */
 const CONTENT: Record<string, BlogContent> = {
+  'purchase-order-sample': {
+    blocks: [
+      { type: 'p', text: 'Every shop that buys stock gives its supplier instructions: how many bags of rice, at what rate, by which day. When those live in phone calls and WhatsApp messages, a short delivery or a higher rate on the bill becomes an argument with nothing written to settle it. A purchase order puts the instructions on one page. This **purchase order sample** shows what a clear order looks like for an Indian retail shop, which details it needs and how to create one yourself.' },
+      { type: 'p', text: 'Below are a worked sample with checked totals, the fields explained, a ten-step process, formats for different businesses, how a PO differs from an invoice and a requisition, common mistakes, and a free tool that builds one in your browser.' },
+      { type: 'callout', title: 'How this guide treats LocalPOS and tax', text: 'Statements about LocalPOS come from its Purchase Order Generator and purchase management pages. Every name, GSTIN, phone number and amount in the sample is fictional. Tax and legal points are general guidance, not advice.' },
+      { type: 'h2', text: 'What Is a Purchase Order?' },
+      { type: 'p', text: '**A purchase order (PO) is a document a buyer issues to a supplier to order goods or services. It states the items, quantities, agreed prices, delivery date and payment terms.** That is the purchase order meaning in everyday trade. The [purchase order overview on Wikipedia](https://en.wikipedia.org/wiki/Purchase_order) describes it the same way.' },
+      { type: 'p', text: 'A buyer creates one to make the order clear before dispatch. It tells the supplier what to send (product and quantity), what the buyer expects to pay (price) and when and where the goods should arrive (delivery), and gives the buyer a record to check delivery against.' },
+      { type: 'p', text: 'A PO is not a supplier’s invoice. The PO comes from the buyer and says what is wanted. The invoice comes from the seller and records what was supplied and what is payable. A PO is also not a tax invoice: under Section 31 of the [CGST Act, 2017](https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf), it is the registered supplier who issues the tax invoice for taxable goods, and Section 16(2) lists holding a tax invoice or debit note among the conditions for claiming input tax credit. That CBIC copy is a convenience version, so check the current text with your accountant.' },
+      { type: 'h2', text: 'Purchase Order Sample – A Practical Business Example' },
+      { type: 'p', text: 'The sample below is a purchase order for a Bengaluru kirana shop buying packaged groceries from a wholesaler in the same state. **All names, GSTINs, contact details and figures are fictional**, and the GSTINs are deliberately not valid numbers. Because buyer and supplier are both in Karnataka, the tax is split into CGST and SGST.' },
+      { type: 'h3', text: 'Purchase order format: parties and order details' },
+      { type: 'table', caption: 'Purchase order sample: buyer, supplier and order details (fictional data)', head: ['Field', 'Details'], rows: [
+        ['Document title', 'PURCHASE ORDER'],
+        ['Buyer', 'Anjali Provisions & General Stores (fictional)'],
+        ['Buyer address', '22 Temple Street, Basavanagudi, Bengaluru, Karnataka 560004'],
+        ['Buyer contact', '+91 90000 00001, anjali.provisions@example.com'],
+        ['Buyer GSTIN', '29XXXXX1111X1ZX (fictional placeholder)'],
+        ['PO number', 'PO/26-27/041'],
+        ['PO date', '15 December 2026'],
+        ['Expected delivery date', '22 December 2026'],
+        ['Supplier reference', 'Quotation SLW/Q/1187 dated 12 December 2026'],
+        ['Supplier', 'Sri Lakshmi Wholesale Traders (fictional)'],
+        ['Supplier address', '8 Industrial Layout, Peenya, Bengaluru, Karnataka 560058'],
+        ['Supplier contact', '+91 90000 00002'],
+        ['Supplier GSTIN', '29XXXXX2222X1ZX (fictional placeholder)']
+      ] },
+      { type: 'h3', text: 'Item details' },
+      { type: 'table', caption: 'Purchase order sample: item lines. Line total is the value before GST.', head: ['Item (SKU)', 'Qty', 'Unit', 'Unit price (₹)', 'GST rate', 'Line total (₹)'], rows: [
+        ['Basmati rice 5 kg (RICE-B5)', '40', 'bag', '520.00', '5%', '20,800.00'],
+        ['Sunflower oil 1 L (OIL-SF1)', '120', 'pouch', '118.00', '5%', '14,160.00'],
+        ['Tea 500 g (TEA-500)', '60', 'pack', '215.00', '5%', '12,900.00'],
+        ['Dishwash liquid 500 ml (HOM-DW5)', '48', 'bottle', '95.00', '18%', '4,560.00']
+      ] },
+      { type: 'h3', text: 'Order summary' },
+      { type: 'table', caption: 'Purchase order sample: order summary', head: ['Line', 'Amount (₹)'], rows: [
+        ['Subtotal (value before GST)', '52,420.00'],
+        ['CGST at 2.5% on ₹47,860', '1,196.50'],
+        ['SGST at 2.5% on ₹47,860', '1,196.50'],
+        ['CGST at 9% on ₹4,560', '410.40'],
+        ['SGST at 9% on ₹4,560', '410.40'],
+        ['Freight (paid by supplier)', '0.00'],
+        ['Total before rounding', '55,633.80'],
+        ['Round off', '+0.20'],
+        ['Grand total', '55,634.00']
+      ] },
+      { type: 'p', text: 'Checking the sums: ₹20,800 + ₹14,160 + ₹12,900 + ₹4,560 = ₹52,420. GST at 5% on ₹47,860 is ₹2,393, and at 18% on ₹4,560 is ₹820.80, so tax is ₹3,213.80. ₹52,420 + ₹3,213.80 = ₹55,633.80, rounded to ₹55,634.' },
+      { type: 'h3', text: 'Additional information' },
+      { type: 'ul', items: [
+        '**Deliver to:** the buyer’s address above.',
+        '**Payment terms:** within 30 days of receiving the goods and a correct tax invoice, by bank transfer.',
+        '**Delivery instructions:** 9 am to 5 pm, Monday to Saturday; call the shop before the vehicle arrives.',
+        '**Terms and conditions:** quote the PO number on the challan and invoice. Damaged or incorrect goods will be returned at the supplier’s cost within 7 days. Rates are firm.',
+        '**Authorised signatory:** name, signature and date of the person approving the order.'
+      ] },
+      { type: 'callout', title: 'The GST rates are illustrative', text: 'Rates depend on the product and can change. Check each item’s current rate on the [CBIC GST rates page](https://cbic-gst.gov.in/gst-goods-services-rates.html) or with your accountant before using it in a real order.' },
+      { type: 'h2', text: 'Essential Details Every Purchase Order Should Include' },
+      { type: 'p', text: 'Exact fields vary with your business and any requirements that apply to you. These ten cover what most small businesses need.' },
+      { type: 'ul', items: [
+        '**PO number.** A unique reference such as PO/26-27/041 (financial year plus a running number). The supplier quotes it on the challan and invoice.',
+        '**PO date.** Shows when the order and prices were agreed, which matters if rates change.',
+        '**Buyer information.** Name, address, contact details and GSTIN if registered, so the supplier can bill you correctly.',
+        '**Supplier information.** Name, address, contact and GSTIN, so the order reaches the right party.',
+        '**Product description.** Brand, pack size, grade and SKU or product code. Vague descriptions bring wrong deliveries.',
+        '**Quantity and unit.** Say whether you mean bags, cartons or pieces. “10 cases” and “10 pieces” are very different orders.',
+        '**Price and taxes.** Agreed unit price, GST rate, and whether the price includes tax.',
+        '**Delivery date and location.** The date you need the goods and the shop or godown address.',
+        '**Payment terms.** Credit period, payment mode and any advance.',
+        '**Terms and conditions.** Quality, rejection, freight and price terms. Write only what you have agreed.'
+      ] },
+      { type: 'h2', text: 'How to Create a Purchase Order Step by Step' },
+      { type: 'p', text: 'This purchase order process suits a shop with a few suppliers. Larger businesses add approvals, but the order is the same.' },
+      { type: 'ol', items: [
+        '**Identify the requirement.** Check stock for low items or festival needs.',
+        '**Select and verify the supplier.** Confirm name, address, GSTIN and rates.',
+        '**Confirm product specifications.** Agree brand, pack size, grade and quality.',
+        '**Finalise quantity and price,** and whether GST is extra.',
+        '**Agree on delivery and payment terms:** date, place, freight and credit period.',
+        '**Create the purchase order** with the fields above, by hand or with the generator below.',
+        '**Review and authorise it** as your business process requires.',
+        '**Send it to the supplier.** Ask them to confirm. Keep a copy with its PO number.',
+        '**Track the order and verify the goods received.** Count and inspect on delivery. The [purchase return management](/blog/purchase-return-management/) guide covers sending back damaged goods.',
+        '**Match the supplier invoice** with the order and goods received before paying.'
+      ] },
+      { type: 'p', text: '**Issuing a purchase order does not mean the goods have arrived or been paid for.** It is a request; receipt and payment are separate events. Stock records should show what actually arrived, as the [inventory management system](/blog/inventory-management-system/) and [inventory keeping software](/blog/inventory-keeping-software/) guides explain.' },
+      { type: 'h2', text: 'Purchase Order Format for Different Businesses' },
+      { type: 'p', text: 'The core fields stay the same. What changes is what each business stresses.' },
+      { type: 'table', caption: 'How the purchase order emphasis differs by business type', head: ['Business', 'What the PO usually stresses', 'Practical example'], rows: [
+        ['Retail shops', 'Brand, pack size, agreed rate, delivery before a busy period', 'Festival stock ordered early with a firm date'],
+        ['Grocery stores and supermarkets', 'Many lines, units, remaining shelf life', 'Toor dal 1 kg, 100 packs, 6 months of shelf life left'],
+        ['Wholesale and distribution', 'Bulk quantities, scheme terms, freight, credit period', 'Cartons, with freight and credit days stated'],
+        ['Restaurants', 'Perishables, delivery time, quality on arrival', 'Vegetables before 7 am, refused if wilted'],
+        ['Medical stores', 'Strength, pack, manufacturer, minimum shelf life', 'Check batch and expiry on receipt; confirm licensing rules with your adviser'],
+        ['Manufacturing businesses', 'Specification, grade, delivery schedule, inspection', 'Raw material in two scheduled deliveries, each inspected']
+      ] },
+      { type: 'h2', text: 'Purchase Order vs Invoice – What Is the Difference?' },
+      { type: 'p', text: '**A purchase order is the buyer’s request to buy; an invoice is the seller’s bill for what was supplied.** They describe one transaction from opposite sides.' },
+      { type: 'table', caption: 'Purchase order compared with invoice', head: ['Factor', 'Purchase order', 'Invoice'], rows: [
+        ['Created by', 'Buyer', 'Seller'],
+        ['Main purpose', 'Communicates an order', 'Requests or records payment'],
+        ['Created when', 'Before or during order placement', 'Usually after supply, or as agreed'],
+        ['Main details', 'Items, quantities, prices and terms', 'Goods or services supplied, amounts and payment details'],
+        ['Role', 'Purchasing document', 'Billing and accounting document']
+      ] },
+      { type: 'p', text: 'Workflows vary by arrangement. Some suppliers invoice at dispatch, some send a [delivery challan](/delivery-challan-format/) first, and short or damaged goods may lead to a [debit note](/debit-note-format/). To see what a tax invoice carries, read [GST invoice format in India](/blog/gst-invoice-format-in-india/).' },
+      { type: 'h2', text: 'Purchase Order vs Purchase Requisition' },
+      { type: 'p', text: '**A purchase requisition is an internal request asking for something to be bought; a purchase order is the external order sent to the supplier.** The [purchase requisition overview on Wikipedia](https://en.wikipedia.org/wiki/Purchase_requisition) describes it as a request sent within a company to obtain goods and services.' },
+      { type: 'p', text: 'In a larger business, a department such as the kitchen raises the requisition, a manager approves it and the purchasing team issues the PO. In a small shop the owner often does both in one step. The sequence: need, requisition, approval, purchase order, goods received, supplier invoice, payment.' },
+      { type: 'h2', text: 'Common Purchase Order Mistakes to Avoid' },
+      { type: 'ul', items: [
+        '**Incorrect supplier details.**',
+        '**Missing PO number,** so invoices cannot be matched.',
+        '**Wrong item descriptions,** such as no brand or pack size.',
+        '**Incorrect quantities,** often cases mixed up with pieces.',
+        '**Incorrect unit prices,** so the bill differs from the agreed rate.',
+        '**Missing tax details,** so GST treatment is unclear.',
+        '**Unclear delivery dates,** such as “soon”.',
+        '**Unclear payment terms,** leading to disputes on due dates.',
+        '**Not retaining a copy.**',
+        '**Not checking delivered goods against the PO.**'
+      ] },
+      { type: 'h2', text: 'Benefits of Using a Standard Purchase Order Format' },
+      { type: 'ul', items: [
+        '**Clear communication.** Both sides read the same fields.',
+        '**Better documentation.** Each order has a number, date and approver.',
+        '**Easier supplier coordination.** Dates and terms are always in the same place.',
+        '**Less ordering confusion.** Fewer questions about size, brand or quantity.',
+        '**Easier invoice matching.** The order gives you something to compare the bill with.',
+        '**Improved purchasing records.** Past orders show what you bought and at what rate.',
+        '**Better accountability.** It is clear who raised and approved each order.'
+      ] },
+      { type: 'p', text: 'A standard format does not guarantee lower costs; it makes the process and records clearer.' },
+      { type: 'h2', text: 'Create a Purchase Order Using an Online Purchase Order Generator' },
+      { type: 'p', text: 'The free [purchase order generator](/purchase-order-generator/) on this site builds a PO like the sample above. It needs no sign-up and runs in your browser, and the details you type are not uploaded. A preview refreshes as you type.' },
+      { type: 'ol', items: [
+        '**Open the tool** and use **Clear the form** to remove the sample details.',
+        '**Enter the buyer’s details** (your business) and **the supplier’s details:** name, address, GSTIN and phone.',
+        '**Add the order details:** PO number, order date, expected delivery date, deliver-to address and payment terms.',
+        '**Add item rows** with description, HSN or SAC code, quantity, unit rate, discount % and GST %, up to 50 lines.',
+        '**Choose the GST type:** CGST + SGST, IGST, or No GST.',
+        '**Check the preview,** including totals and the amount in words.',
+        '**Print or save as PDF,** or download the order as an Excel or Word file.'
+      ] },
+      { type: 'p', text: 'Know its limits. It does not store your order, so reloading the page clears it. It does not add your logo (add that in the downloaded Word or Excel file), continue your PO number series, track received goods or update stock. It works only in rupees and does not send the order to the supplier, so you share the file yourself. [Try the purchase order generator](/purchase-order-generator/).' },
+      { type: 'p', text: 'With many suppliers, one-off documents get hard to follow. LocalPOS’s [purchase management](/features/purchase-management-software/) feature records purchase orders, received goods and supplier bills, updates stock and shows what you owe each supplier. For the wider picture, read the guide to [supplier management software](/blog/supplier-management-software/).' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'A purchase order puts an order in writing before the goods move. A good one carries a PO number and date, both parties’ details, clear items with quantity, unit and price, GST treatment, delivery details and payment terms. The purchase order sample above shows how the fields fit together.' },
+      { type: 'p', text: 'Proper purchase records make it easy to check deliveries, match invoices and settle disagreements with facts. A standard format or an online generator keeps documents consistent. Create your own with the [LocalPOS Purchase Order Generator](/purchase-order-generator/).' }
+    ],
+    faqTitle: 'Frequently Asked Questions About Purchase Orders',
+    faqs: [
+      { q: 'What is a purchase order sample?', a: 'A purchase order sample is a filled-in example of a PO showing where each detail goes: PO number, parties, items, taxes, delivery date and payment terms. The sample above is fictional and can be used as a layout.' },
+      { q: 'What details should a purchase order include?', a: 'A PO number and date, buyer and supplier details, item descriptions, quantity, unit, price and taxes, delivery date and place, payment terms and conditions. Exact fields depend on your business.' },
+      { q: 'How do I create a purchase order?', a: 'Agree items, quantity, price and delivery with the supplier, write them on a document with a PO number and date, get it approved, send it and keep a copy. See the ten steps above.' },
+      { q: 'Is a purchase order the same as an invoice?', a: 'No. The buyer issues a PO to place an order; the seller issues an invoice to bill for supply. A PO is also not a tax invoice.' },
+      { q: 'Is a purchase order legally binding?', a: 'A PO is generally an offer to buy, and issuing it does not by itself form a contract. Once the supplier accepts it, by confirming or supplying against it, it can become an agreement on the stated terms. Whether a particular order binds the parties is a legal question; ask a lawyer about large orders.' },
+      { q: 'Can a small business use a purchase order?', a: 'Yes. Even a single shop benefits from written orders to check deliveries and bills against. One page is enough.' },
+      { q: 'What is a purchase order number?', a: 'The unique reference a buyer gives each PO, for example PO/26-27/041. The supplier quotes it on the challan and invoice so documents can be matched.' },
+      { q: 'Can I create a purchase order online?', a: 'Yes. The free [LocalPOS Purchase Order Generator](/purchase-order-generator/) builds one in your browser. Print it, save it as a PDF from the print dialog, or download it as Excel or Word.' },
+      { q: 'What is the difference between a purchase order and a purchase requisition?', a: 'A requisition is an internal request to buy something. A purchase order goes to the supplier once the request is approved. A small shop owner may skip the requisition.' },
+      { q: 'Should a purchase order include GST details?', a: 'The supplier’s tax invoice, not the PO, is the key GST document. Showing GSTINs and expected GST on a PO is common practice, not a stated legal requirement, and helps the supplier bill you correctly. Input tax credit depends on conditions such as holding a valid tax invoice, so confirm with a chartered accountant.' }
+    ]
+  },
   'abc-analysis-in-inventory-management': {
     blocks: [
       { type: 'p', text: 'A grocery store in Nagpur may stock 3,000 items, yet a handful of them, such as basmati rice, sunflower oil, toor dal and ghee, take most of the money spent on stock. Counting every matchbox as carefully as every rice bag wastes time, while watching the big items too loosely puts real cash at risk. **ABC analysis in inventory management** solves this by ranking items by annual consumption value, so the items that matter most get the closest attention and the rest get simpler controls.' },
