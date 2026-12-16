@@ -6,6 +6,42 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'just-in-time-inventory-management',
+    keyword: 'Just in Time Inventory Management',
+    secondary: [
+      'just-in-time inventory system',
+      'JIT inventory management',
+      'just-in-time inventory method',
+      'JIT inventory system',
+      'just-in-time inventory examples',
+      'benefits of just-in-time inventory',
+      'disadvantages of just-in-time inventory',
+      'inventory management techniques',
+      'inventory control methods',
+      'stock replenishment',
+      'inventory holding costs',
+      'demand-based inventory management',
+      'inventory management for small businesses'
+    ],
+    title: 'Just-in-Time Inventory Management: Meaning, Benefits and Examples',
+    seoTitle: 'Just-in-Time Inventory Management: Benefits and Examples',
+    seoDescription: 'Learn how just-in-time inventory management works, its benefits, challenges and practical examples for businesses looking to improve stock control.',
+    category: 'Inventory',
+    date: '2026-12-16',
+    readingMinutes: 12,
+    excerpt: 'What JIT means, how the process works, a worked ₹ example with reorder level and buffer stock, the benefits and risks, JIT vs just-in-case, and what inventory software can and cannot do.',
+    tint: 'sky',
+    image: {
+      src: '/blog/just-in-time-inventory-management.webp',
+      alt: 'Just in Time Inventory Management showing organised stock replenishment in a retail business',
+      title: 'Just-in-Time Inventory Management: Meaning, Benefits and Examples',
+      caption: 'Organised shelves, an incoming delivery and a stock review: replenishment close to demand (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'inventory-management-software', 'purchase-management-software', 'multi-store-management-software', 'sales-reporting-software' ]
+  },
+  {
     slug: 'purchase-order-sample',
     keyword: 'Purchase Order Sample',
     secondary: [
