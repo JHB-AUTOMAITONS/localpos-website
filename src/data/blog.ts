@@ -6,6 +6,191 @@ import { BLOG_META } from './blogMeta'
  * Titles, SEO fields, dates and cards live in blogMeta.ts. Add a post by adding an entry in both files.
  */
 const CONTENT: Record<string, BlogContent> = {
+  'excel-inventory-management-vs-inventory-software': {
+    blocks: [
+      { type: 'p', text: 'Every shop needs to know what it has, what it has sold and what to buy next. Most owners start by answering those questions in a spreadsheet, and for a few dozen products that works. **Excel inventory management** is cheap, familiar and quick to set up. The strain shows later: more products, more staff entering numbers, a second shop, and a closing stock figure that no longer matches the shelf.' },
+      { type: 'p', text: 'This guide compares spreadsheet-based stock tracking with dedicated inventory management software, fairly. The example products and figures are illustrative.' },
+      { type: 'callout', title: 'How this guide treats LocalPOS', text: 'LocalPOS statements come from its feature pages. They do not describe importing Excel files, forecasting or automatic reconciliation, so none is claimed here.' },
+      { type: 'h2', text: 'What Is Excel Inventory Management?' },
+      { type: 'p', text: '**Excel inventory management is the practice of recording products and stock movements in a Microsoft Excel workbook (or a similar spreadsheet such as Google Sheets) and using formulas to work out how much stock is left.** The business, not the tool, supplies every entry: someone types in each purchase and each sale, and the sheet does the arithmetic.' },
+      { type: 'p', text: 'A typical Excel inventory management template, or a sheet you build yourself, has one row per product and columns such as:' },
+      { type: 'ul', items: [
+        '**Product name and code,** so every item is identified the same way.',
+        '**Opening stock,** the quantity at the start of the period.',
+        '**Purchases and sales,** the quantities received and sold.',
+        '**Closing stock,** the quantity that should be on the shelf.',
+        '**Unit price and stock value,** to show how much money sits in stock.',
+        '**Reorder level,** the quantity at which you buy again.',
+        '**Supplier details,** so you know whom to call.'
+      ] },
+      { type: 'p', text: 'The table below shows the layout for three products in an illustrative Indian grocery shop. It is an example, not real data.' },
+      { type: 'table', caption: 'Illustrative Excel inventory table for a grocery shop (example figures)', head: ['Product', 'Opening Stock', 'Purchases', 'Sales', 'Closing Stock'], rows: [
+        ['Rice Bag', '50', '20', '30', '40'],
+        ['Cooking Oil', '40', '15', '25', '30'],
+        ['Sugar Pack', '60', '10', '35', '35']
+      ] },
+      { type: 'p', text: 'The closing figure follows one rule: **Closing Stock = Opening Stock + Purchases − Sales.** For the rice bag that is 50 + 20 − 30 = 40. If opening stock is in column B, purchases in C, sales in D and closing stock in E, the formula in cell E2 is =B2+C2-D2, copied down the column. Microsoft’s [overview of formulas in Excel](https://support.microsoft.com/en-us/office/overview-of-formulas-in-excel-ecfdc708-9162-49e8-b993-c311f47ca173) explains how such formulas work, and keeping the list as an [Excel table](https://support.microsoft.com/en-us/office/overview-of-excel-tables-7ab0bb7d-3a9e-4b56-a3c9-6c94334e492c) lets formulas extend as you add rows.' },
+      { type: 'p', text: 'Other formulas extend the sheet. Stock value can be =E2*F2 (closing stock times unit cost), and a simple reorder flag can be =IF(E2<=G2,"Reorder","OK"), where G holds the reorder level. All of it is only as current as the last entry someone typed, so inventory tracking in Excel is only as reliable as the routine behind it. Excel stock management does not know a sale happened at the counter unless a person records it.' },
+      { type: 'h2', text: 'What Is Inventory Management Software?' },
+      { type: 'p', text: '**Inventory management software is a dedicated system that records products, purchases and sales and keeps the stock quantity for each item up to date from those records.** Instead of one person maintaining a workbook, the stock follows the transactions the business already makes. Our guides to the [inventory management system](/blog/inventory-management-system/) and [inventory keeping software](/blog/inventory-keeping-software/) explain the category in more depth.' },
+      { type: 'p', text: 'Depending on the product, inventory management software may offer:' },
+      { type: 'ul', items: [
+        'Product management with units and variants.',
+        'Purchase and sales records that change stock.',
+        'Stock tracking and a history of movements.',
+        'Inventory reports such as stock value.',
+        'Low-stock monitoring.',
+        'Barcode-based workflows.',
+        'Stock visibility across several locations.'
+      ] },
+      { type: 'p', text: '**Capabilities vary by provider and plan.** Not every inventory tracking software product offers every item above. Treat the list as things to ask about, not a promise from any vendor. For a wider view, see our guide to [cloud stock management software](/blog/cloud-stock-management-software/).' },
+      { type: 'h2', text: 'Excel Inventory Management vs Inventory Software: Key Differences' },
+      { type: 'p', text: 'The table compares the two approaches in general terms. Software varies a lot, so the right-hand column says what a product may offer, not what every product does.' },
+      { type: 'table', caption: 'Spreadsheet stock tracking compared with inventory software', head: ['Factor', 'Excel Inventory Management', 'Inventory Software'], rows: [
+        ['Initial setup', 'You design the sheet and formulas yourself', 'Depends on the software; items still have to be loaded'],
+        ['Data entry', 'Often typed in by hand for every movement', 'Depends on the workflows available; sales and purchases may update stock directly'],
+        ['Stock calculation', 'Formulas plus manual updates', 'May be automated from recorded transactions'],
+        ['Multiple users', 'Needs file-sharing arrangements and care over versions', 'May support user accounts and access levels'],
+        ['Stock visibility', 'Only as current as the last update', 'Depends on system functionality'],
+        ['Barcode workflows', 'Needs extra tools and setup', 'May be built in'],
+        ['Reports', 'Built by you with formulas, filters and pivots', 'May include ready-made reports'],
+        ['Multi-store management', 'Can become complex with several files', 'May offer centralised visibility'],
+        ['Error management', 'Formula and entry mistakes are possible', 'Depends on validation and workflows; entry errors still happen'],
+        ['Scalability', 'May become hard to manage as records grow', 'Depends on system design']
+      ] },
+      { type: 'p', text: 'In practice, the biggest difference is **where the stock number comes from.** In a spreadsheet, a person works it out and types it in. In software, it can come from the bills and purchase entries the shop makes anyway, which removes a step where mistakes creep in. That is a possible advantage, not a guarantee: weak software can be as error-prone as a sheet, and a well-run sheet can be accurate. The second difference is shared access: a workbook emailed around can split into conflicting copies, while a shared system keeps one record.' },
+      { type: 'h2', text: 'Advantages of Excel Inventory Management' },
+      { type: 'p', text: 'Spreadsheets have lasted because they solve a real problem simply.' },
+      { type: 'ol', items: [
+        '**Easy to start.** You can build a working stock sheet in an afternoon.',
+        '**Familiar interface.** Most owners and staff already know how to use Excel.',
+        '**Flexible customisation.** You can add any column, such as shelf location or expiry month.',
+        '**Useful for basic records.** A list of items with opening stock, purchases and sales covers the essentials.',
+        '**Suitable for small product lists.** With a limited catalogue, checking the sheet against the shelf is quick.',
+        '**No dedicated inventory platform needed.** You can run it on a laptop you already own.'
+      ] },
+      { type: 'p', text: 'Excel is a sensible choice when one person handles stock, the product list is short, few transactions happen each day and you only need simple totals. A new shop or a stall with 30 items can reasonably start here.' },
+      { type: 'h2', text: 'Limitations of Managing Inventory in Excel' },
+      { type: 'p', text: 'Manual inventory tracking has limits that matter more as a business grows. They are risks, not certainties, and good habits reduce several of them.' },
+      { type: 'ul', items: [
+        '**Manual data entry.** Every sale and purchase must be typed. At a busy counter, sales are often entered at the end of the day, if at all.',
+        '**Outdated stock records.** If entries lag, closing stock shows what was true yesterday.',
+        '**Formula mistakes.** One overwritten formula or a sort that misaligns a column can quietly corrupt totals.',
+        '**Duplicate entries.** The same product typed as “Basmati Rice 5kg” and “Rice Basmati 5 kg” becomes two rows with split stock.',
+        '**Version conflicts.** Two staff members saving separate copies of the same file leave you unsure which is right.',
+        '**Difficulty with multiple users.** Controlling who may change what is hard in a shared workbook.',
+        '**Limited real-time visibility.** The owner cannot see live stock from another shop unless someone updates and shares the file.',
+        '**Complicated multi-store tracking.** Separate sheets for each branch must be combined by hand.',
+        '**Time-consuming reporting as data grows.** Building a monthly stock summary from thousands of rows takes effort.'
+      ] },
+      { type: 'p', text: 'Take a Jaipur garment shop with 600 items and three staff. A salesman sells the last medium shirt, but nobody updates the sheet until evening, so the next customer is promised a shirt that is not there. The sheet was not “wrong”; it was late. A disciplined owner with locked formula cells and a daily routine can avoid many such problems, but the discipline has to come from people.' },
+      { type: 'h2', text: 'Benefits of Using Inventory Management Software' },
+      { type: 'p', text: 'These are possible benefits, not guaranteed results. They depend on the product you choose and on staff recording every transaction.' },
+      { type: 'ul', items: [
+        '**Centralised stock records.** Owner and staff look at the same products, quantities and history.',
+        '**More consistent purchase and sales recording.** When stock follows bills and purchase entries, there is no separate step of copying numbers into a sheet.',
+        '**Better stock visibility.** Current quantities and low-stock lists are easier to check than a file that someone must remember to update.',
+        '**Easier inventory reporting.** Reports such as stock value can come from the records without rebuilt formulas.',
+        '**Barcode-based operations where available.** Scanning avoids typing and wrong rows.',
+        '**Better multi-store coordination where supported.** Stock by branch and transfers between branches can sit in one system.',
+        '**Less dependence on manual spreadsheets.** Automated inventory management, where a product offers it, means the business no longer relies on one person who understands the workbook.'
+      ] },
+      { type: 'p', text: 'Software does not fix poor habits: unrecorded purchases make its figures drift too. Regular [stock reconciliation](/blog/stock-reconciliation-retail-shop/), meaning counting the shelf and comparing it with the record, is still needed under either approach.' },
+      { type: 'h2', text: 'Excel Inventory Management vs Inventory Software: Cost Comparison' },
+      { type: 'p', text: 'Comparing only the purchase price misleads. A spreadsheet looks free, but the owner’s and staff’s time is a cost, and so is every mistake that reaches a customer. For small business inventory management, the better measure is **total cost of ownership,** the full cost of keeping accurate stock records over time. No prices are quoted here because they vary by provider and plan; check current figures with each vendor.' },
+      { type: 'table', caption: 'Qualitative cost comparison of spreadsheets and inventory software', head: ['Cost element', 'Excel / spreadsheet', 'Inventory software'], rows: [
+        ['Licence or subscription', 'May be nil or part of an existing Microsoft or Google plan', 'Usually a subscription or licence; check the vendor’s pricing'],
+        ['Setup time', 'Time to design sheets and formulas', 'Time to load items and set up users'],
+        ['Employee time', 'Manual entry and checking for every movement', 'Less retyping if sales and purchases update stock'],
+        ['Data maintenance', 'Someone must keep structure and formulas intact', 'Largely handled by the system; items still need upkeep'],
+        ['Training', 'Low for basics, higher for advanced formulas', 'Needed for each new tool'],
+        ['Error correction', 'Finding a wrong formula or row can be slow', 'Depends on the history and adjustment records provided'],
+        ['Reporting effort', 'You build and refresh reports', 'May be supplied by the system'],
+        ['Growth and scalability', 'Effort rises with products, staff and stores', 'Depends on the product; check limits before buying']
+      ] },
+      { type: 'p', text: 'For a very small business with little stock, the spreadsheet is usually cheaper overall. As products, staff and stores increase, the hours spent entering and fixing data can outweigh a subscription. Where that point lies depends on your size, operations and requirements, so test it with your own numbers.' },
+      { type: 'h2', text: 'When Should a Business Move from Excel to Inventory Software?' },
+      { type: 'p', text: 'Look for patterns that repeat, not one bad week:' },
+      { type: 'ol', items: [
+        '**The product count is rising** and the sheet is slow or hard to search.',
+        '**Several employees update stock,** and entries conflict or get missed.',
+        '**Stock records are often wrong** when you count the shelf.',
+        '**Several branches** need shared visibility.',
+        '**Purchase and sales records are hard to reconcile** against the stock sheet.',
+        '**Reporting takes too long** each month.',
+        '**You need barcode-based workflows** at the counter.',
+        '**You need more structured records** for audits, lenders or your accountant.'
+      ] },
+      { type: 'h3', text: 'A practical checklist' },
+      { type: 'ul', items: [
+        'Did our last stock count differ from the sheet for more than a few items?',
+        'Does more than one person edit the file?',
+        'Do we sell items the sheet shows but the shelf lacks?',
+        'Do we spend hours each month building stock reports?',
+        'Do we have, or plan, a second location?',
+        'Would scanning barcodes save time at billing?'
+      ] },
+      { type: 'p', text: 'Two or three “yes” answers suggest it is time to look at software. Our plan for [moving from a stock register to software](/blog/moving-from-a-stock-register-to-software/) works the same way for a spreadsheet: clean the item list, count the shelf, run both side by side briefly, then switch.' },
+      { type: 'h2', text: 'Is Excel Inventory Management Suitable for Small Businesses?' },
+      { type: 'p', text: '**Often yes, at the start.** Not every small business must buy software straight away. Excel can be enough when:' },
+      { type: 'ul', items: [
+        'The product catalogue is very small.',
+        'Transaction volume is low.',
+        'One person manages stock.',
+        'You need basic inventory tracking only.',
+        'You do not need complex reports.'
+      ] },
+      { type: 'p', text: 'Software becomes more suitable when stock is frequently wrong, several people make entries, you have more than one shop, or billing and stock are kept in different places. For stock management for small businesses, the useful question is not “are we big enough?” but “is the spreadsheet still accurate and cheap to keep up?” If yes, keep it. If you keep correcting it, the cost is already there.' },
+      { type: 'h2', text: 'How to Choose the Right Inventory Management Software' },
+      { type: 'p', text: 'Use this checklist when you compare products, and test each with your own items:' },
+      { type: 'ul', items: [
+        '**Ease of use:** can your counter staff learn it quickly?',
+        '**Product management:** units, variants and bulk entry of items.',
+        '**Purchase and sales tracking:** do both change stock?',
+        '**Stock update accuracy:** how are returns and adjustments recorded?',
+        '**Inventory reports:** can you see stock value and movement?',
+        '**Low-stock monitoring:** can you set a minimum per item?',
+        '**Barcode support:** scanning and label printing, if you need them.',
+        '**Multi-store support:** stock by branch and transfers, if you have branches.',
+        '**Data security:** backups and who can see what.',
+        '**User permissions:** limits by role or store.',
+        '**Customer support:** channels and response times.',
+        '**Pricing transparency:** what is included and what costs extra.',
+        '**Data export and migration:** can you get your data out later?'
+      ] },
+      { type: 'p', text: '**Verify features directly with the provider** before choosing, ask for a demo with your own product list, and confirm the current plan.' },
+      { type: 'h2', text: 'How LocalPOS Helps Businesses Manage Inventory' },
+      { type: 'p', text: 'LocalPOS is billing and business management software for Indian businesses. Based on its feature pages, these are the capabilities relevant to moving beyond a manually maintained stock sheet:' },
+      { type: 'ul', items: [
+        '**Stock that follows sales and purchases:** each bill takes stock out and each purchase receipt puts it in, through [inventory management software](/features/inventory-management-software/). Items can be added in bulk and handled with units and variants.',
+        '**Low-stock alerts:** you set a minimum for each item and see a list of what needs reordering. You choose the minimums and place the orders yourself.',
+        '**Stock adjustments with reasons and stock value:** damage, loss or a recount is recorded with a reason, and stock value is shown at cost and selling price.',
+        '**Purchase records:** orders, supplier bills and returns in [purchase management software](/features/purchase-management-software/).',
+        '**Barcode billing:** scan items to bill, print labels and count stock by scanning, through [barcode billing software](/features/barcode-billing-software/).',
+        '**Multi-store stock:** stock per store, store-wise and combined reports and transfers between stores, in [multi store management software](/features/multi-store-management-software/). See also [managing stock across shop branches](/blog/how-to-manage-stock-across-multiple-shop-branches/).'
+      ] },
+      { type: 'p', text: 'Because billing and stock sit in the same system, the stock figure comes from the bills a shop already makes instead of a separate sheet. Staff must still record every purchase and adjustment.' },
+      { type: 'callout', title: 'What LocalPOS does not claim', text: 'LocalPOS pages do not describe importing or exporting Excel files, demand forecasting, automatic purchase recommendations, automatic stock reconciliation or custom dashboards. Confirm anything you depend on in a demo, and see the [pricing page](/pricing/) for current plans.' },
+      { type: 'p', text: 'To see how this works with your own products, explore [LocalPOS inventory management](/features/inventory-management-software/) or [book a free demo](/book-a-demo/).' },
+      { type: 'h2', text: 'Conclusion: Excel or Inventory Software, Which Should You Choose?' },
+      { type: 'p', text: 'Excel inventory management can work well for basic needs: a short product list, low transaction volume and one person in charge. Growing businesses often need more structured workflows, because manual entry, version conflicts and multi-store tracking take more effort every month. Inventory software can improve stock visibility and consistency when it has the features you need, but it does not replace counting the shelf or recording every transaction.' },
+      { type: 'p', text: 'The right choice depends on product volume, how often you transact, team size and your requirements. Start with the checklist above, test your own numbers and verify a vendor’s features before you commit. If you want to see stock follow every bill and purchase, [book a free LocalPOS demo](/book-a-demo/) and try it with your items.' },
+      { type: 'h2', text: 'Frequently Asked Questions About Excel Inventory Management' }
+    ],
+    faqTitle: 'Questions about Excel inventory management',
+    faqs: [
+      { q: 'What is Excel inventory management?', a: 'Excel inventory management means recording products, purchases, sales and stock levels in an Excel workbook and using formulas to calculate what remains. The business enters every movement, and the sheet performs the arithmetic.' },
+      { q: 'Can Excel be used for inventory management?', a: 'Yes. Excel can hold a product list, record purchases and sales, calculate closing stock and flag items below a reorder level. It works best for small product lists and low transaction volumes.' },
+      { q: 'Is Excel good for small business inventory management?', a: 'It can be, especially at the start, when the product list is short and one person updates it. It becomes harder as products, staff, transactions and branches grow.' },
+      { q: 'What are the limitations of inventory management in Excel?', a: 'The main limits are manual entry, outdated records, formula mistakes, duplicate items, version conflicts, difficulty with multiple users, limited real-time visibility and effort in multi-store reporting. Careful processes can reduce some of these risks.' },
+      { q: 'What is the difference between Excel and inventory software?', a: 'Excel vs inventory software comes down to who keeps stock current. In Excel, a person records movements and maintains formulas. Inventory software is a dedicated system that may update stock from purchase and sales records and offer reports, barcode workflows or multi-store features, depending on the product.' },
+      { q: 'When should a business switch from Excel to inventory software?', a: 'Consider switching when stock counts often disagree with the sheet, several people update stock, you open a second shop, reporting takes too long or you need barcode billing. Repeated problems matter more than one bad week.' },
+      { q: 'Can Excel automatically calculate closing stock?', a: 'Yes, once opening stock, purchases and sales are entered. The formula is Closing Stock = Opening Stock + Purchases − Sales, written as =B2+C2-D2 in a row layout. Excel does not capture the transactions itself.' },
+      { q: 'Is inventory management software worth the cost?', a: 'It depends on your size and how much time and money stock errors cost you. For a very small business a spreadsheet may be enough; as complexity grows, software can save time and improve consistency. Compare total cost, not just price.' },
+      { q: 'What features should inventory management software have?', a: 'Good stock management software offers product management, purchase and sales tracking that updates stock, adjustments, low-stock monitoring and reports. Add barcode support and multi-store features if you need them, plus user permissions, support and data export.' },
+      { q: 'Can inventory software help manage multiple shop branches?', a: 'Some can. Look for stock tracked separately by store, combined reports, access limits by branch and transfers between stores. LocalPOS lists these on its multi-store page, and you should check any provider’s features directly.' }
+    ]
+  },
   'just-in-time-inventory-management': {
     blocks: [
       { type: 'p', text: 'A grocery shop in Pune buys 400 pouches of sunflower oil at once because the distributor offers a slightly better rate. A month later the cartons still crowd the stockroom, cash is stuck on the shelf, and a fast-moving brand of tea has run out because there was no money or space left to reorder it. **Just in Time Inventory Management** is an inventory control approach built for this problem: instead of stocking far ahead of need, a business buys goods closer to the time they will actually sell.' },

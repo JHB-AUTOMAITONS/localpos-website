@@ -6,6 +6,43 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'excel-inventory-management-vs-inventory-software',
+    keyword: 'Excel Inventory Management',
+    secondary: [
+      'Excel inventory management template',
+      'inventory management in Excel',
+      'Excel stock management',
+      'inventory spreadsheet',
+      'inventory tracking in Excel',
+      'inventory management software',
+      'stock management software',
+      'Excel vs inventory software',
+      'inventory tracking software',
+      'small business inventory management',
+      'inventory management system',
+      'manual inventory tracking',
+      'automated inventory management',
+      'stock management for small businesses'
+    ],
+    title: 'Excel Inventory Management vs Inventory Software: Which Is Better?',
+    seoTitle: 'Excel Inventory Management vs Inventory Software: Which Is Better?',
+    seoDescription: 'Compare Excel inventory management with inventory software. Explore the benefits, limitations, costs and features to choose the right stock management method.',
+    category: 'Inventory',
+    date: '2026-12-21',
+    readingMinutes: 13,
+    excerpt: 'A fair comparison of spreadsheet stock tracking and inventory software: the closing stock formula, key differences, total cost, signs it is time to switch and a buying checklist.',
+    tint: 'brand',
+    image: {
+      src: '/blog/excel-inventory-management-vs-inventory-software.webp',
+      alt: 'Excel Inventory Management compared with inventory software for business stock tracking',
+      title: 'Excel Inventory Management vs Inventory Software: Which Is Better?',
+      caption: 'A spreadsheet on one side, an inventory software dashboard on the other (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'inventory-management-software', 'barcode-billing-software', 'purchase-management-software', 'multi-store-management-software' ]
+  },
+  {
     slug: 'just-in-time-inventory-management',
     keyword: 'Just in Time Inventory Management',
     secondary: [
