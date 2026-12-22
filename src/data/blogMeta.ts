@@ -6,6 +6,45 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'e-way-bill-in-gst-guide',
+    keyword: 'e way bill in GST',
+    secondary: [
+      'e way bill',
+      'what is e way bill',
+      'e way bill limit',
+      'e way bill validity',
+      'e way bill rules',
+      'when is e way bill required',
+      'how to generate e way bill',
+      'e way bill generation',
+      'e way bill cancellation',
+      'e way bill extension',
+      'e way bill penalty',
+      'e way bill part A and part B',
+      'consolidated e way bill',
+      'e invoice vs e way bill',
+      'e way bill portal',
+      'e way bill for delivery challan'
+    ],
+    title: 'E-Way Bill in GST: Limit, Validity, Rules and How to Generate',
+    seoTitle: 'E-Way Bill in GST: Limit, Validity and How to Generate',
+    seoDescription: 'E-way bill in GST explained: when it is required, the ₹50,000 limit, validity by distance, how to generate, cancel or extend it, and penalties for missing one.',
+    category: 'GST & Compliance',
+    date: '2026-12-22',
+    readingMinutes: 12,
+    excerpt: 'A plain guide to the e-way bill: who needs one, the ₹50,000 limit, validity by distance, step-by-step generation, cancellation and extension, exemptions, e-invoice differences and common mistakes.',
+    tint: 'gold',
+    image: {
+      src: '/blog/e-way-bill-in-gst-guide.webp',
+      alt: 'E-way bill in GST showing Part A goods details, Part B vehicle number, the ₹50,000 limit and validity per 100 km',
+      title: 'E-Way Bill in GST: Limit, Validity, Rules and How to Generate',
+      caption: 'An e-way bill travels with the goods: Part A for the consignment, Part B for the vehicle (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'gst-billing-software', 'pos-billing-software', 'sales-reporting-software', 'purchase-management-software' ]
+  },
+  {
     slug: 'excel-inventory-management-vs-inventory-software',
     keyword: 'Excel Inventory Management',
     secondary: [

@@ -6,6 +6,156 @@ import { BLOG_META } from './blogMeta'
  * Titles, SEO fields, dates and cards live in blogMeta.ts. Add a post by adding an entry in both files.
  */
 const CONTENT: Record<string, BlogContent> = {
+  'e-way-bill-in-gst-guide': {
+    blocks: [
+      { type: 'p', text: '**An e-way bill in GST is an electronic document that must travel with a consignment of goods worth more than ₹50,000 while it moves by road, rail, air or ship.** It records what is being moved, who sent it, who will receive it and which vehicle carries it, so tax officers can check a vehicle on the road without opening the load. This guide explains the e-way bill limit, validity, rules, how to generate one, and how to cancel or extend it, in plain language for shop owners, traders and distributors.' },
+      { type: 'p', text: 'A common situation: a wholesaler in Pune sells goods worth ₹1.2 lakh to a retailer in Hyderabad. The truck is ready, the tax invoice is printed, but the driver is stopped at a check post and asked for the e-way bill. Without it, the goods and the vehicle can be detained. Knowing the rules in advance avoids that.' },
+      { type: 'callout', title: 'Quick answer: e-way bill at a glance', text: 'Needed for: movement of goods worth more than ₹50,000 (including GST). Made by: the supplier, the recipient or the transporter, on the GST e-way bill portal. Validity: 1 day for every 100 km or part of it. Extension: possible close to expiry. Cancellation: within 24 hours, if the goods have not been moved as stated. Not a replacement for a tax invoice: it travels with one.' },
+      { type: 'callout', title: 'Check against current rules', text: 'This is a general guide written in December 2026, not tax advice. E-way bill limits, exemptions and portal procedures change, and states can set their own limits for movement inside the state. Confirm the details for your business with your chartered accountant and on the official [E-Way Bill portal](https://ewaybillgst.gov.in/).' },
+      { type: 'h2', text: 'What Is an E-Way Bill in GST?' },
+      { type: 'p', text: 'If you are asking “what is e way bill”, the short answer is a movement record for goods, described below.' },
+      { type: 'p', text: '**An e-way bill (electronic way bill, EWB) is a document generated on the government’s e-way bill system that gives a consignment of goods a unique 12-digit number and links it to an invoice, a bill of supply or a delivery challan.** The rule behind it is Rule 138 of the CGST Rules. Before e-way bills, every state had its own paper permit. Now one online system covers the whole country.' },
+      { type: 'p', text: 'It is not a tax and not a payment. It is a movement record. The tax is on your invoice. The e-way bill proves that the goods on the road match the invoice, the sender and the vehicle.' },
+      { type: 'p', text: 'It is made of two parts, described in detail below. **Part A** carries the goods and invoice details. **Part B** carries the vehicle or transport details. Without Part B, the e-way bill cannot be used to move goods on the road.' },
+      { type: 'h2', text: 'When Is an E-Way Bill Required?' },
+      { type: 'p', text: 'Knowing when is e way bill required saves you from dispatching goods with incomplete papers.' },
+      { type: 'p', text: '**An e-way bill is required when a registered person moves goods worth more than ₹50,000 for a supply, for reasons other than a supply, or as an inward supply from an unregistered person.** The value counts the taxable value plus GST charged on the invoice.' },
+      { type: 'table', caption: 'When an e-way bill is required: common situations', head: ['Situation', 'E-way bill needed?', 'Note'], rows: [
+        ['Sale of goods worth more than ₹50,000', 'Yes', 'The supplier normally generates it'],
+        ['Sale of goods worth ₹50,000 or less', 'Not mandatory', 'You may still generate one voluntarily'],
+        ['Goods sent for job work', 'Yes, above the limit', 'Movement is not a sale, but it can still need an e-way bill'],
+        ['Sales return sent back to the supplier', 'Yes, above the limit', 'Moves against a credit note or delivery challan'],
+        ['Goods bought from an unregistered supplier', 'Yes, above the limit', 'The registered buyer generates it'],
+        ['Goods handed to a transporter', 'Yes, above the limit', 'The transporter can generate it from your details'],
+        ['Branch-to-branch stock transfer between GSTINs', 'Yes, above the limit', 'Treated as a supply, with its own documents']
+      ] },
+      { type: 'p', text: 'Who is responsible? The person who causes the movement. In most sales, that is the supplier. If the buyer arranges the vehicle, the buyer may generate it. If goods are handed to a transport company, the transporter can generate it from the invoice details you give. Whoever generates it, the consignor stays answerable for correct details.' },
+      { type: 'h2', text: 'E-Way Bill Limit: What Is the Value Threshold?' },
+      { type: 'p', text: '**The standard e-way bill limit is ₹50,000 for the consignment value, and that value includes GST.** For example, goods of ₹45,000 plus ₹9,000 GST have a consignment value of ₹54,000, so an e-way bill is required.' },
+      { type: 'ul', items: [
+        '**Value includes tax.** Count CGST, SGST, IGST and cess shown on the invoice.',
+        '**Exempt goods are left out** when one invoice covers both exempt and taxable goods.',
+        '**State limits can differ.** Some states set a different limit for movement inside the state. Check your state’s rule before sending goods locally.',
+        '**You can generate below the limit.** Many businesses do it anyway for safer transit.'
+      ] },
+      { type: 'p', text: 'A practical tip: keep the invoice total, not the pre-tax amount, in front of you when you check whether the limit is crossed. This is the most common calculation slip.' },
+      { type: 'h2', text: 'What Details and Documents Are Needed for an E-Way Bill?' },
+      { type: 'p', text: '**To generate an e-way bill you need the invoice, bill of supply or delivery challan, the GSTINs of the sender and the recipient, the goods details with HSN code, the place of delivery PIN code and the transport details.** The data is split into Part A and Part B.' },
+      { type: 'table', caption: 'E-way bill Part A and Part B details', head: ['Part', 'What it holds', 'Examples'], rows: [
+        ['Part A', 'Goods, parties and document', 'Recipient GSTIN, delivery PIN code, invoice or challan number and date, value, HSN code, reason for transport'],
+        ['Part B', 'Transport', 'Vehicle number, or transporter ID and transport document number for other modes of transport']
+      ] },
+      { type: 'ol', items: [
+        '**Tax invoice, bill of supply or delivery challan** with a running number and date.',
+        '**GSTIN of the supplier and the recipient.** An unregistered recipient is entered as such.',
+        '**HSN code and quantity of each item.** The number of digits depends on the supplier’s turnover.',
+        '**Place of dispatch and place of delivery**, with PIN codes. The portal works out the distance from the PIN codes.',
+        '**Reason for transport:** supply, job work, return, own use and similar.',
+        '**Vehicle number**, or the transporter’s ID if the transporter will add the vehicle.'
+      ] },
+      { type: 'p', text: 'Clean invoice data saves the most time. If the HSN code, GSTIN or place of supply is wrong on the invoice, it will be wrong on the e-way bill as well. See our guide to the [GST invoice format in India](/blog/gst-invoice-format-in-india/) for the fields a tax invoice should carry.' },
+      { type: 'h2', text: 'E-Way Bill Validity: How Long Does It Last?' },
+      { type: 'p', text: '**An e-way bill is valid for 1 day for every 100 km (or part of 100 km) of distance, counted from the date it is generated.** For over-dimensional cargo, the allowance is 1 day for every 20 km.' },
+      { type: 'table', caption: 'E-way bill validity by distance (standard cargo)', head: ['Distance', 'Validity', 'Example'], rows: [
+        ['Up to 100 km', '1 day', 'A 60 km trip to a nearby town'],
+        ['More than 100 km, up to 200 km', '2 days', 'A 150 km trip'],
+        ['More than 200 km, up to 300 km', '3 days', 'A 250 km trip'],
+        ['Each additional 100 km or part of it', '1 more day', 'An illustrative 560 km trip: 6 days']
+      ] },
+      { type: 'p', text: 'The validity is counted to midnight of the last day, not in 24-hour blocks, and the distance used is the one the portal calculates from the two PIN codes, not the odometer. Plan for delays: if a vehicle breaks down, update Part B and consider an extension before the e-way bill expires.' },
+      { type: 'h2', text: 'How to Generate an E-Way Bill: Step-by-Step' },
+      { type: 'p', text: 'Many owners search for how to generate e way bill details on the portal. The steps below follow that flow.' },
+      { type: 'p', text: '**You can generate an e-way bill on the e-way bill portal, through SMS, the mobile app or an API connected to your billing software.** The portal route works for most small businesses.' },
+      { type: 'ol', items: [
+        '**Register once.** Log in to the e-way bill portal with your GSTIN and enable e-way bill access for your account.',
+        '**Prepare the invoice.** It should be final, with the correct GSTIN, HSN code, tax split and value.',
+        '**Choose Generate New** from the e-way bill menu.',
+        '**Select the transaction type:** outward supply, inward supply or other. Choose the document type: invoice, bill of supply or challan.',
+        '**Fill Part A.** Enter the document number and date, the recipient GSTIN, the delivery PIN code, items, HSN codes, values and tax rates.',
+        '**Fill Part B.** Enter the vehicle number, or the transporter ID if the transporter will add the vehicle later.',
+        '**Submit and check.** The portal issues a 12-digit e-way bill number. Download or print it, or keep it on the driver’s phone.',
+        '**Share it.** Send the number to the transporter and the recipient. Update Part B if the vehicle changes.'
+      ] },
+      { type: 'p', text: 'Businesses with high invoice volumes often connect their billing software to the portal through an approved provider, so the data flows without retyping. Retyping is where most e-way bill errors begin, which is why accurate invoice data in your billing system matters.' },
+      { type: 'h2', text: 'E-Way Bill Extension, Cancellation and Rejection' },
+      { type: 'p', text: 'E-way bill cancellation and extension are the two actions owners need most after generation.' },
+      { type: 'p', text: '**An e-way bill can be extended close to its expiry, cancelled within 24 hours if the goods are not moved as stated, and rejected by the recipient within a limited window.** Each has its own rule.' },
+      { type: 'table', caption: 'E-way bill extension, cancellation and rejection', head: ['Action', 'When', 'Who can do it'], rows: [
+        ['Extend validity', 'Within a short window before or after expiry (generally 8 hours)', 'The person in charge of the goods in transit, normally the transporter'],
+        ['Cancel', 'Within 24 hours of generation, only if goods were not moved or not as stated and the e-way bill was not verified', 'The person who generated it'],
+        ['Reject', 'Within a limited period after generation, before the goods are accepted', 'The recipient'],
+        ['Update vehicle (Part B)', 'Any time during transit when the vehicle changes', 'The consignor, recipient or transporter']
+      ] },
+      { type: 'p', text: 'If a wrong value or wrong GSTIN is entered, the e-way bill cannot be edited. Cancel it within 24 hours and generate a new one, or correct the invoice first when needed. Extension reasons include natural calamity, a transshipment delay, an accident or a law-and-order problem. Keep the reason ready.' },
+      { type: 'h2', text: 'E-Way Bill Rules for Special Cases' },
+      { type: 'h3', text: 'Consolidated E-Way Bill' },
+      { type: 'p', text: 'When one vehicle carries several consignments, the transporter can combine their e-way bill numbers into one **consolidated e-way bill**, so the driver shows one document instead of many. It does not replace the individual e-way bills.' },
+      { type: 'h3', text: 'Goods Moved Within 50 km' },
+      { type: 'p', text: 'When goods move by road from the consignor’s place of business to a transporter’s place of business within 50 km, and for onward transport, vehicle details in Part B may not be needed at that stage. The transporter will add them later.' },
+      { type: 'h3', text: 'Delivery Challan and Returns' },
+      { type: 'p', text: 'Goods sent without a sale, such as for job work or approval, move on a delivery challan, and an e-way bill for a delivery challan is generated if the value crosses the limit. A challan does not replace an e-way bill. See our [delivery challan format](/delivery-challan-format/) page for the layout.' },
+      { type: 'h2', text: 'When Is an E-Way Bill Not Required?' },
+      { type: 'p', text: '**An e-way bill is generally not required for goods in the exempt list, for movement by non-motorised conveyance, and where the consignment value is within the limit.** The exact list is notified by the government and changes over time.' },
+      { type: 'ul', items: [
+        '**Value within the limit:** the consignment value is ₹50,000 or less.',
+        '**Non-motorised transport:** goods moved by a hand cart or bicycle-type conveyance.',
+        '**Notified exempt goods:** certain items listed in the rules, such as some fresh produce and goods under specific exemptions.',
+        '**Customs and port movements:** goods moved between a port, airport or customs station and an inland container depot or freight station.',
+        '**State-specific relief:** some states relax rules for local movement.'
+      ] },
+      { type: 'p', text: 'Do not assume your product is exempt because a similar one is. Check the HSN code against the current notified list, or ask your accountant.' },
+      { type: 'h2', text: 'E-Invoice vs E-Way Bill: What Is the Difference?' },
+      { type: 'p', text: '**An e-invoice registers a tax invoice on the government’s invoice registration portal and gets an Invoice Reference Number (IRN). An e-way bill is a transport document for goods in movement.** They are separate requirements, though they are connected.' },
+      { type: 'table', caption: 'Difference between e-invoice and e-way bill', head: ['Point', 'E-invoice', 'E-way bill'], rows: [
+        ['Purpose', 'Authenticates a tax invoice and gets an IRN', 'Records the movement of goods'],
+        ['Who needs it', 'Businesses above the notified turnover limit', 'Anyone moving goods above the value limit'],
+        ['Covers services?', 'Yes', 'No, goods only'],
+        ['Linked to', 'The invoice', 'The invoice, challan or bill of supply, and the vehicle'],
+        ['Connection', 'For a business that issues e-invoices, the e-way bill details can be taken from the e-invoice data', 'Still needs Part B vehicle details']
+      ] },
+      { type: 'p', text: 'The e-invoice turnover threshold has changed over the years. Ask your accountant whether you are covered today. For a wider view of paperwork, read our guide on [manual GST billing vs automated GST billing](/blog/manual-gst-billing-vs-automated-gst-billing/).' },
+      { type: 'h2', text: 'What Is the Penalty If You Move Goods Without an E-Way Bill?' },
+      { type: 'p', text: 'The e-way bill penalty is not a fixed fee, so it is explained by case below.' },
+      { type: 'p', text: '**Goods moved without a required e-way bill can be detained, and tax and penalty can be charged under Section 129 of the CGST Act, based on the goods and the tax payable.** The vehicle may also be held until the amount is paid or security is given.' },
+      { type: 'p', text: 'The amount depends on the type of goods and whether the owner comes forward. Rather than guess a figure, treat the cost as a delay of days, a penalty and an unhappy customer, all avoidable with one correct document.' },
+      { type: 'p', text: 'There is another risk: **blocking.** If a business has not filed its GST returns for the required periods, the system can block it from generating new e-way bills. Filing on time protects your ability to dispatch goods.' },
+      { type: 'h2', text: 'Common E-Way Bill Mistakes and How to Avoid Them' },
+      { type: 'ol', items: [
+        '**Checking the limit on the pre-tax value.** Use the invoice total including GST.',
+        '**Wrong HSN code or GSTIN.** Fix the master data in your billing software once, not on every bill.',
+        '**Forgetting Part B.** An e-way bill without vehicle details cannot be used on the road.',
+        '**Not updating the vehicle** after a breakdown or a change of truck.',
+        '**Letting validity run out** with no extension request.',
+        '**Cancelling after 24 hours.** The window closes, so correct errors early.',
+        '**Sending goods before the invoice is final.** A revised invoice after the e-way bill means mismatched documents.',
+        '**Not keeping a copy.** Keep the e-way bill number with the invoice for your records.'
+      ] },
+      { type: 'h2', text: 'How Billing Software Helps You Prepare for an E-Way Bill' },
+      { type: 'p', text: '**Good GST billing software helps by making sure the invoice data an e-way bill needs is complete and correct before the goods leave.** Most e-way bill errors are invoice errors: a missing GSTIN, a wrong HSN code, a wrong tax split or a missing invoice number.' },
+      { type: 'p', text: 'LocalPOS keeps the invoice side tidy. According to its [GST billing software](/features/gst-billing-software/) page, you enter your GSTIN once, set the GST rate and HSN code on each item, and invoices follow a running series with CGST and SGST, or IGST, worked out from the place of supply. You can add a customer’s GSTIN for business sales, and stock updates with each sale and purchase. These are the details you will copy into the e-way bill.' },
+      { type: 'callout', title: 'What this article does not claim', text: 'LocalPOS pages do not describe e-way bill generation or e-invoice (IRN) generation, so neither is claimed here. LocalPOS helps keep the invoice data correct; you would still generate the e-way bill on the government portal or through your accountant’s tools. Prices are not yet published. Ask during a demo if you need e-way bill integration.' },
+      { type: 'p', text: 'To work out the GST on a consignment before you decide whether the limit is crossed, try the free [GST calculator](/gst-calculator/). For a tidy invoice before dispatch, use the [invoice generator](/invoice-generator/). To see how a billing system could fit your dispatch routine, [book a free LocalPOS demo](/book-a-demo/).' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'An e-way bill in GST is a simple idea with strict timing: when goods worth more than ₹50,000 move, the document must exist, carry the right details, include the vehicle and remain valid until the goods arrive. Know the limit including GST, use the validity of 1 day per 100 km, extend before expiry, cancel within 24 hours if needed, and keep invoice data clean so the e-way bill is right the first time.' },
+      { type: 'p', text: 'Rules change, so confirm limits, exemptions and your state’s requirements with your accountant. Done well, the e-way bill is a five-minute step that keeps trucks moving and customers happy.' },
+      { type: 'h2', text: 'Frequently Asked Questions About E-Way Bill in GST' }
+    ],
+    faqTitle: 'Questions about e-way bills',
+    faqs: [
+      { q: 'What is an e-way bill in GST?', a: 'An e-way bill is an electronic document generated on the government e-way bill system for a consignment of goods in movement. It carries a unique 12-digit number and links the goods to an invoice, the parties and the vehicle. It is required for most movements of goods above ₹50,000.' },
+      { q: 'What is the e-way bill limit?', a: 'The standard limit is a consignment value above ₹50,000, including GST. Goods worth ₹45,000 plus ₹9,000 GST total ₹54,000, so an e-way bill is needed. Some states set different limits for movement inside the state, so check your state’s rule.' },
+      { q: 'How long is an e-way bill valid?', a: 'Validity is 1 day for every 100 km or part of it, counted from generation. A 250 km journey gets 3 days. For over-dimensional cargo the allowance is 1 day for every 20 km. The distance is worked out by the portal from the PIN codes.' },
+      { q: 'Who should generate the e-way bill?', a: 'Normally the supplier generates it when goods are sent. The recipient can generate it if they arrange transport, and the transporter can generate it from the invoice details when goods are handed to them. A registered buyer must generate it for goods bought from an unregistered supplier.' },
+      { q: 'How do I generate an e-way bill?', a: 'Log in to the e-way bill portal with your GSTIN, choose Generate New, select the transaction and document type, fill Part A with the invoice and goods details, add Part B vehicle details, and submit. The portal gives a 12-digit e-way bill number to print or share.' },
+      { q: 'Can I cancel an e-way bill?', a: 'Yes, within 24 hours of generating it, if the goods were not moved or not moved as stated and the e-way bill has not been verified. The person who generated it cancels it. After 24 hours the option is gone, so correct mistakes early.' },
+      { q: 'Can I extend an e-way bill?', a: 'Yes, close to its expiry, generally within 8 hours before or after, with a valid reason such as an accident, breakdown or natural calamity. Update the vehicle details if the vehicle changed. Do not wait until after the goods are stopped.' },
+      { q: 'What happens if I send goods without an e-way bill?', a: 'The goods and vehicle can be detained, and tax and a penalty can be charged under Section 129 of the CGST Act. The amount depends on the goods and the case. Delays and loss of customer trust are additional costs.' },
+      { q: 'Is an e-way bill needed for goods worth less than ₹50,000?', a: 'It is not mandatory, but you can generate one voluntarily. Some states have their own requirements, and certain goods may need one whatever the value. Check with your accountant if you are unsure.' },
+      { q: 'What is the difference between an e-invoice and an e-way bill?', a: 'An e-invoice authenticates a tax invoice and gives it an Invoice Reference Number (IRN). An e-way bill is a transport document for goods moving. Businesses above the e-invoice threshold may take the e-way bill details from the e-invoice data, but Part B still needs vehicle details.' },
+      { q: 'Do I need an e-way bill for a delivery challan or a sales return?', a: 'Yes, if the goods value crosses the limit. A delivery challan or credit note does not replace an e-way bill. The e-way bill is generated against the challan or the return document.' },
+      { q: 'Can LocalPOS generate an e-way bill?', a: 'LocalPOS does not describe e-way bill generation on its pages, so none is claimed. It helps keep your GST invoice data correct, including GSTIN, HSN code and tax split. You would generate the e-way bill on the government portal. Ask for a demo to confirm current capabilities.' }
+    ]
+  },
   'excel-inventory-management-vs-inventory-software': {
     blocks: [
       { type: 'p', text: 'Every shop needs to know what it has, what it has sold and what to buy next. Most owners start by answering those questions in a spreadsheet, and for a few dozen products that works. **Excel inventory management** is cheap, familiar and quick to set up. The strain shows later: more products, more staff entering numbers, a second shop, and a closing stock figure that no longer matches the shelf.' },
