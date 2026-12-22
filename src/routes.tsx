@@ -44,6 +44,9 @@ const pages: PageDef[] = [
   { path: 'pos-system-malaysia', load: () => import('@/pages/CountryPage') },
   { path: 'pos-system-nigeria', load: () => import('@/pages/CountryPage') },
 
+  // City landing pages (one template, content in data/locations.ts)
+  { path: 'billing-software-in-salem', load: () => import('@/pages/LocationPage') },
+
   // Free tools (listed in data/resourceMeta.ts)
   { path: 'gst-calculator', load: () => import('@/pages/tools/GstCalculatorPage') },
   { path: 'invoice-generator', load: () => import('@/pages/tools/InvoiceGeneratorPage') },

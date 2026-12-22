@@ -7,6 +7,7 @@ import { TearLine } from '@/components/ui/TearLine'
 import { FEATURE_META } from '@/data/featureMeta'
 import { SOLUTION_META } from '@/data/solutionMeta'
 import { COUNTRY_META } from '@/data/countryMeta'
+import { LOCATION_META } from '@/data/locationMeta'
 import { BLOG_META } from '@/data/blogMeta'
 import { SITE } from '@/data/site'
 
@@ -88,13 +89,23 @@ export function Footer() {
               ))}
             </FooterColumn>
 
-            <FooterColumn title="Countries">
-              {COUNTRY_META.map((c) => (
-                <FooterLink key={c.slug} to={c.path}>
-                  {c.name}
-                </FooterLink>
-              ))}
-            </FooterColumn>
+            <div className="space-y-10">
+              <FooterColumn title="Countries">
+                {COUNTRY_META.map((c) => (
+                  <FooterLink key={c.slug} to={c.path}>
+                    {c.name}
+                  </FooterLink>
+                ))}
+              </FooterColumn>
+
+              <FooterColumn title="Locations">
+                {LOCATION_META.map((l) => (
+                  <FooterLink key={l.slug} to={l.path}>
+                    {l.name}
+                  </FooterLink>
+                ))}
+              </FooterColumn>
+            </div>
 
             <FooterColumn title="Resources">
               <FooterLink to="/blog/">Blog</FooterLink>

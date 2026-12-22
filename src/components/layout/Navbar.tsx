@@ -6,6 +6,7 @@ import { CTAButton } from '@/components/ui/CTAButton'
 import { FEATURE_META } from '@/data/featureMeta'
 import { SOLUTION_META } from '@/data/solutionMeta'
 import { COUNTRY_META } from '@/data/countryMeta'
+import { LOCATION_META } from '@/data/locationMeta'
 import { BLOG_META } from '@/data/blogMeta'
 import { SITE } from '@/data/site'
 import { TINTS } from '@/lib/tint'
@@ -13,7 +14,7 @@ import type { Tint } from '@/data/types'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { cn } from '@/lib/cn'
 
-type MenuKey = 'features' | 'solutions' | 'countries' | 'resources'
+type MenuKey = 'features' | 'solutions' | 'countries' | 'locations' | 'resources'
 
 interface MenuItem {
   label: string
@@ -27,10 +28,11 @@ const featureItems: MenuItem[] = FEATURE_META.map((f) => ({ label: f.navLabel, b
 const solutionItems: MenuItem[] = SOLUTION_META.map((s) => ({ label: s.navLabel, blurb: s.navBlurb, href: s.path, icon: s.icon, tint: s.tint }))
 const COUNTRY_TINTS: Tint[] = ['brand', 'sky', 'gold', 'violet', 'coral']
 const countryItems: MenuItem[] = COUNTRY_META.map((c, i) => ({ label: c.name, blurb: c.navBlurb, href: c.path, icon: 'pin', tint: COUNTRY_TINTS[i % COUNTRY_TINTS.length] }))
+const locationItems: MenuItem[] = LOCATION_META.map((l, i) => ({ label: l.name, blurb: l.navBlurb, href: l.path, icon: 'pin', tint: COUNTRY_TINTS[i % COUNTRY_TINTS.length] }))
 const latestPosts = BLOG_META.slice(0, 3)
 
 const linkBase =
-  'inline-flex h-10 items-center gap-1 rounded-lg px-3 text-[0.9688rem] font-semibold text-ink-2 transition-colors hover:bg-brand-50 hover:text-brand-800'
+  'inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-lg px-2 text-[0.875rem] xl:px-3 xl:text-[0.9688rem] font-semibold text-ink-2 transition-colors hover:bg-brand-50 hover:text-brand-800'
 
 function ItemTile({ item }: { item: MenuItem }) {
   const t = TINTS[item.tint]
@@ -128,6 +130,7 @@ export function Navbar() {
   const inFeatures = path.startsWith('/features/')
   const inSolutions = path.startsWith('/solutions/')
   const inCountries = COUNTRY_META.some((c) => path === c.path)
+  const inLocations = LOCATION_META.some((l) => path === l.path)
   const inResources = path.startsWith('/blog')
 
   const trigger = (key: MenuKey, label: string, active: boolean) => (
@@ -159,14 +162,14 @@ export function Navbar() {
         scrolled || mobileOpen ? 'border-line bg-paper/90 shadow-[0_8px_24px_-18px_rgb(19_33_28/0.35)] backdrop-blur-xl' : 'border-transparent bg-paper/70 backdrop-blur-md',
       )}
     >
-      <div className="mx-auto flex h-[4.25rem] w-full max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-8">
+      <div className="mx-auto flex h-[4.25rem] w-full max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-5 xl:px-8">
         <Link to="/" aria-label="LocalPOS home" className="shrink-0 rounded-lg">
           <Logo />
         </Link>
 
         {/* Desktop navigation */}
         <nav ref={navRef} aria-label="Main" className="hidden flex-1 lg:block">
-          <ul className="flex items-center gap-0.5 pl-6">
+          <ul className="flex items-center gap-0.5 pl-1 xl:pl-6">
             <li className="relative" onMouseEnter={() => hoverOpen('features')} onMouseLeave={hoverClose}>
               {trigger('features', 'Features', inFeatures)}
               <DropdownPanel id="menu-features" open={open === 'features'} label="Features" className="w-[min(680px,calc(100vw-2rem))]">
@@ -217,6 +220,20 @@ export function Navbar() {
                   ))}
                 </ul>
                 <div className="border-t border-line bg-paper-2 px-5 py-3 text-[0.9rem] text-ink-2">POS system pages for each market.</div>
+              </DropdownPanel>
+            </li>
+
+            <li className="relative" onMouseEnter={() => hoverOpen('locations')} onMouseLeave={hoverClose}>
+              {trigger('locations', 'Locations', inLocations)}
+              <DropdownPanel id="menu-locations" open={open === 'locations'} label="Locations" className="w-[min(380px,calc(100vw-2rem))]">
+                <ul className="p-3">
+                  {locationItems.map((item) => (
+                    <li key={item.href}>
+                      <ItemTile item={item} />
+                    </li>
+                  ))}
+                </ul>
+                <div className="border-t border-line bg-paper-2 px-5 py-3 text-[0.9rem] text-ink-2">Billing software pages for each city.</div>
               </DropdownPanel>
             </li>
 
@@ -330,6 +347,7 @@ function MobileMenu() {
           Pricing
         </Link>
         <MobileGroup title="Countries" items={countryItems} defaultOpen={COUNTRY_META.some((c) => pathname === c.path)} />
+        <MobileGroup title="Locations" items={locationItems} defaultOpen={LOCATION_META.some((l) => pathname === l.path)} />
         <Link to="/blog/" className="border-b border-line py-4 font-display text-[1.25rem] font-semibold text-ink">
           Blog
         </Link>

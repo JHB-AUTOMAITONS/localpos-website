@@ -43,17 +43,35 @@ export default function CountryPage() {
   const meta = COUNTRY_META.find((c) => c.path === (pathname.endsWith('/') ? pathname : `${pathname}/`))
   const c = meta ? getCountry(meta.slug) : undefined
   if (!meta || !c) return <NotFoundPage />
-  return <CountryBody c={c} path={meta.path} name={meta.name} />
+  const others = COUNTRY_CONTENT.filter((o) => o.slug !== c.slug).flatMap((o) => {
+    const m = COUNTRY_META.find((x) => x.slug === o.slug)
+    return m ? [{ name: m.name, path: m.path }] : []
+  })
+  return (
+    <CountryBody
+      c={c}
+      path={meta.path}
+      labels={{ crumb: `POS system ${meta.name}`, eyebrow: `Countries · ${meta.name}`, others: { title: 'LocalPOS in other countries', items: others } }}
+    />
+  )
 }
 
-function CountryBody({ c, path, name }: { c: CountryContent; path: string; name: string }) {
+export interface BodyLabels {
+  crumb: string
+  eyebrow: string
+  /** Heading and buttons for the "elsewhere" block at the bottom. Leave out to hide it. */
+  others?: { title: string; items: Array<{ name: string; path: string }> }
+  softwareName?: string
+}
+
+/** Shared page body for country and location landing pages. Copy comes from CountryContent; labels differ per page kind. */
+export function CountryBody({ c, path, labels }: { c: CountryContent; path: string; labels: BodyLabels }) {
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: `POS system ${name}`, path },
+    { name: labels.crumb, path },
   ]
   const Visual = VISUALS[c.visual]
   const t = TINTS[c.tint]
-  const others = COUNTRY_CONTENT.filter((o) => o.slug !== c.slug)
 
   return (
     <>
@@ -65,7 +83,7 @@ function CountryBody({ c, path, name }: { c: CountryContent; path: string; name:
         faqs={c.faqs}
         jsonLd={[
           softwareSchema({
-            name: `${SITE.name} POS software`,
+            name: labels.softwareName ?? `${SITE.name} POS software`,
             description: c.seoDescription,
             path,
             featureList: c.features.map((f) => f.title),
@@ -75,7 +93,7 @@ function CountryBody({ c, path, name }: { c: CountryContent; path: string; name:
 
       <PageHero
         crumbs={crumbs}
-        eyebrow={`Countries · ${name}`}
+        eyebrow={labels.eyebrow}
         title={c.h1}
         intro={c.intro}
         tint={c.tint}
@@ -169,24 +187,22 @@ function CountryBody({ c, path, name }: { c: CountryContent; path: string; name:
       <FAQSection faqs={c.faqs} title={c.faqTitle} tone="soft" />
       <RelatedFeatures slugs={c.relatedFeatures} title="LocalPOS features behind this page" />
 
-      <Section tone="paper" labelledBy="country-other" compact>
-        <h2 id="country-other" className="h2-xl !text-[clamp(1.4rem,1.1rem+1vw,1.9rem)]">
-          LocalPOS in other countries
-        </h2>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {others.map((o) => {
-            const m = COUNTRY_META.find((x) => x.slug === o.slug)
-            if (!m) return null
-            return (
-              <li key={o.slug}>
-                <CTAButton to={m.path} variant="secondary" size="sm">
-                  {m.name}
+      {labels.others && labels.others.items.length > 0 && (
+        <Section tone="paper" labelledBy="country-other" compact>
+          <h2 id="country-other" className="h2-xl !text-[clamp(1.4rem,1.1rem+1vw,1.9rem)]">
+            {labels.others.title}
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {labels.others.items.map((o) => (
+              <li key={o.path}>
+                <CTAButton to={o.path} variant="secondary" size="sm">
+                  {o.name}
                 </CTAButton>
               </li>
-            )
-          })}
-        </ul>
-      </Section>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <CTASection title={c.ctaTitle} text={c.ctaText} />
     </>

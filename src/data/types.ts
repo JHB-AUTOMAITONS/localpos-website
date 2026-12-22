@@ -144,6 +144,15 @@ export interface CountryMeta {
   navBlurb: string
 }
 
+/** Light data for the Locations menu, footer and sitemap (city landing pages). */
+export interface LocationMeta {
+  slug: string
+  /** Canonical path with trailing slash. */
+  path: string
+  name: string
+  navBlurb: string
+}
+
 export type CountryVisual = 'pos' | 'multistore' | 'sales' | 'inventory' | 'dashboard'
 
 /** Everything one country landing page shows. Each country writes its own sections, so the pages do not read alike. */
