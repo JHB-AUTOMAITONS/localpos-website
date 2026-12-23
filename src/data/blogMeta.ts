@@ -6,6 +6,76 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'safety-stock-formula-guide',
+    keyword: 'safety stock formula',
+    secondary: [
+      'inventory safety stock formula',
+      'safety stock formula with example',
+      'safety stock formula in Excel',
+      'reorder point with safety stock formula',
+      'safety stock formula with standard deviation',
+      'safety stock formula service level',
+      'safety stock formula Z score',
+      'safety stock formula for variable demand and lead time',
+      'what is safety stock',
+      'cycle stock',
+      'stockout',
+      'lead time variability'
+    ],
+    title: 'Safety Stock Formula: How to Calculate It with Examples',
+    seoTitle: 'Safety Stock Formula: Calculate It with Examples',
+    seoDescription: 'Safety stock formula explained: the simple method, Z score with standard deviation, demand and lead time variability, and an Excel method, with worked examples.',
+    category: 'Inventory',
+    date: '2026-12-23',
+    readingMinutes: 11,
+    excerpt: 'The safety stock formula step by step: a simple method for small shops, the service level and Z score method, demand and lead time variability, Excel formulas and how it feeds the reorder point.',
+    tint: 'gold',
+    image: {
+      src: '/blog/safety-stock-formula-guide.webp',
+      alt: 'Safety stock formula showing a buffer of stock between normal demand and a stockout',
+      title: 'Safety Stock Formula: How to Calculate It with Examples',
+      caption: 'Safety stock is the cushion between normal demand and a stockout (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'inventory-management-software', 'sales-reporting-software', 'purchase-management-software', 'barcode-billing-software' ]
+  },
+  {
+    slug: 'reorder-point-formula-guide',
+    keyword: 'reorder point formula',
+    secondary: [
+      'reorder point formula with safety stock',
+      'reorder point formula with example',
+      'stock reorder point formula',
+      'reorder point formula in inventory management',
+      'what is reorder point formula',
+      'reorder point formula without safety stock',
+      'reorder point formula EOQ',
+      'reorder level',
+      'lead time demand',
+      'average daily sales',
+      'minimum stock level',
+      'low stock alert'
+    ],
+    title: 'Reorder Point Formula: How to Calculate It with Examples',
+    seoTitle: 'Reorder Point Formula: Calculate It with Examples',
+    seoDescription: 'Reorder point formula explained: (daily sales × lead time) + safety stock. See worked examples, EOQ differences, common mistakes and how to set it for every product.',
+    category: 'Inventory',
+    date: '2026-12-23',
+    readingMinutes: 10,
+    excerpt: 'The reorder point formula in plain steps: average daily sales, lead time and safety stock, worked examples for a grocery shop, how it differs from EOQ, and how to set it for each product.',
+    tint: 'brand',
+    image: {
+      src: '/blog/reorder-point-formula-guide.webp',
+      alt: 'Reorder point formula showing daily sales times lead time plus safety stock equals 50 pouches',
+      title: 'Reorder Point Formula: How to Calculate It with Examples',
+      caption: 'When stock falls to the reorder point, place the order so it arrives before the shelf is empty (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'inventory-management-software', 'purchase-management-software', 'barcode-billing-software', 'sales-reporting-software' ]
+  },
+  {
     slug: 'credit-note-in-gst-guide',
     keyword: 'credit note in GST',
     secondary: [

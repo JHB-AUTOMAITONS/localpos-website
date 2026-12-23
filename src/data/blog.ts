@@ -6,6 +6,209 @@ import { BLOG_META } from './blogMeta'
  * Titles, SEO fields, dates and cards live in blogMeta.ts. Add a post by adding an entry in both files.
  */
 const CONTENT: Record<string, BlogContent> = {
+  'safety-stock-formula-guide': {
+    blocks: [
+      { type: 'p', text: '**The safety stock formula, in its simplest form, is: safety stock = (maximum daily sales × maximum lead time) − (average daily sales × average lead time).** The statistical version is Z × standard deviation of demand × √lead time. Safety stock is the extra inventory you keep to avoid running out when sales jump or deliveries are late. This guide explains the inventory safety stock formula with worked examples, the service level Z-score table, the version that covers both demand and lead time variability, and an Excel method for small businesses.' },
+      { type: 'p', text: 'A common situation: a medical store in Madurai stocks a fever syrup that normally sells 14 bottles a day. One week a seasonal fever wave pushes sales to 20 a day, and the distributor is a day late. With no buffer, the shelf is empty for two days. A correctly calculated safety stock would have covered it.' },
+      { type: 'callout', title: 'Quick answer: safety stock formula at a glance', text: 'Simple formula: (maximum daily sales × maximum lead time) − (average daily sales × average lead time). Statistical formula: Z × standard deviation of daily demand × √lead time. Example: 1.65 × 4 × √2 ≈ 9 units for a 95% service level. Use it with: the reorder point formula, so the buffer is added to the order trigger.' },
+      { type: 'h2', text: 'What Is Safety Stock?' },
+      { type: 'p', text: '**Safety stock is extra inventory held above expected demand so a business can keep serving customers when demand is higher than forecast or when a supplier delivers late.** It is a buffer against uncertainty, not a plan to sell more.' },
+      { type: 'p', text: 'Safety stock sits next to two other ideas. **Cycle stock** is the stock you expect to sell between deliveries. **Safety stock** is the cushion under it. If sales are perfectly steady and deliveries always on time, safety stock is zero. In real shops, neither is true.' },
+      { type: 'p', text: 'It has a cost: money and shelf space. Too little means lost sales and unhappy customers. Too much ties up cash and can lead to dead stock. The formula helps you find a sensible middle.' },
+      { type: 'h2', text: 'Safety Stock Formula: The Simple Method' },
+      { type: 'p', text: '**The simple safety stock calculation is (maximum daily sales × maximum lead time) − (average daily sales × average lead time).** It needs no statistics, only your own sales and delivery history, which makes it a good first method for a retail shop.' },
+      { type: 'table', caption: 'safety stock calculation: simple method with example', head: ['Input', 'Meaning', 'Example (fever syrup)'], rows: [
+        ['Average daily sales', 'Units sold on a typical day', '14 bottles'],
+        ['Maximum daily sales', 'Highest day in the last 60 to 90 days', '20 bottles'],
+        ['Average lead time', 'Typical days from order to delivery', '2 days'],
+        ['Maximum lead time', 'Longest delivery in recent history', '3 days'],
+        ['Worst case demand', '20 × 3', '60 bottles'],
+        ['Expected demand', '14 × 2', '28 bottles'],
+        ['Safety stock', '60 − 28', '32 bottles']
+      ] },
+      { type: 'p', text: 'This method covers the worst combination you have seen: the busiest sales days together with the slowest delivery. It is cautious, so it can give a high number. For low-value fast sellers that is fine. For costly items, the statistical method below gives a tighter figure.' },
+      { type: 'h2', text: 'Safety Stock Formula with Standard Deviation and Service Level' },
+      { type: 'p', text: '**The statistical safety stock calculation is Z × σd × √L, where Z is the service level factor, σd is the standard deviation of daily demand and L is the lead time in days.** It gives a buffer sized to a chosen chance of not running out.' },
+      { type: 'ul', items: [
+        '**Z (service level factor):** how sure you want to be of having stock, taken from a table.',
+        '**σd (standard deviation of daily demand):** how much daily sales swing around the average.',
+        '**L (lead time):** the delivery time in days. The square root appears because variation adds up across days, not in a straight line.'
+      ] },
+      { type: 'h3', text: 'Safety Stock Formula with Service Level and Z Score' },
+      { type: 'p', text: 'A service level is the share of order cycles in which you do not run out. In practice, the safety stock formula service level choice is just the Z score you pick, so the safety stock formula Z score changes with how sure you want to be. A 95% service level means a stockout in about 1 cycle in 20. The safety stock formula with a Z score uses these standard values:' },
+      { type: 'table', caption: 'Service level and Z score for the safety stock calculation', head: ['Service level', 'Z score', 'Meaning'], rows: [
+        ['90%', '1.28', 'Stockout in about 1 cycle in 10'],
+        ['95%', '1.65', 'Stockout in about 1 cycle in 20'],
+        ['98%', '2.05', 'Stockout in about 1 cycle in 50'],
+        ['99%', '2.33', 'Stockout in about 1 cycle in 100']
+      ] },
+      { type: 'p', text: '**Example:** daily sales vary with a standard deviation of 4 units, lead time is 2 days and you want a 95% service level. Safety stock = 1.65 × 4 × √2 = 1.65 × 4 × 1.414 ≈ **9 units**. Higher service levels cost more stock, so choose a higher level for important items only.' },
+      { type: 'h2', text: 'Safety Stock Formula for Variable Demand and Lead Time' },
+      { type: 'p', text: '**When both daily demand and delivery time vary, use Z × √(L × σd² + d² × σL²), where d is average daily demand and σL is the standard deviation of lead time in days.** This is the safety stock formula for variable demand and lead time.' },
+      { type: 'table', caption: 'Safety stock formula with demand and lead time variability: example', head: ['Input', 'Value'], rows: [
+        ['Average daily demand (d)', '14 units'],
+        ['Standard deviation of daily demand (σd)', '4 units'],
+        ['Average lead time (L)', '2 days'],
+        ['Standard deviation of lead time (σL)', '0.5 days'],
+        ['Service level and Z', '95%, Z = 1.65'],
+        ['Inside the root', '(2 × 4²) + (14² × 0.5²) = 32 + 49 = 81'],
+        ['Safety stock', '1.65 × √81 = 1.65 × 9 ≈ 15 units']
+      ] },
+      { type: 'p', text: 'Notice that lead time variability adds 49 of the 81, more than demand variation does. A reliable supplier lowers your safety stock more than a better sales forecast does. That is why [supplier management](/blog/supplier-management-software/) pays off.' },
+      { type: 'h2', text: 'Safety Stock Formula in Excel' },
+      { type: 'p', text: '**You can calculate the safety stock formula in Excel with the standard deviation of your daily sales and the NORM.S.INV function for the Z score.** List daily sales in column B, rows 2 to 61, for 60 days. Then:' },
+      { type: 'ol', items: [
+        '**Average daily sales:** =AVERAGE(B2:B61)',
+        '**Standard deviation:** =STDEV.S(B2:B61)',
+        '**Z score for 95%:** =NORM.S.INV(0.95)',
+        '**Safety stock for a 2-day lead time:** =NORM.S.INV(0.95)*STDEV.S(B2:B61)*SQRT(2)',
+        '**Round up** with =ROUNDUP(...,0) to a whole unit.'
+      ] },
+      { type: 'p', text: 'Excel works for a few products. For hundreds of items it becomes slow and error-prone. See our comparison of [Excel inventory management vs inventory software](/blog/excel-inventory-management-vs-inventory-software/).' },
+      { type: 'h2', text: 'Reorder Point with Safety Stock Formula' },
+      { type: 'p', text: '**Safety stock is added to the reorder point, so the formula is reorder point = (average daily sales × lead time) + safety stock.** Once you know the buffer, the order trigger follows.' },
+      { type: 'p', text: 'Using the earlier numbers: average daily sales of 14, a lead time of 2 days and a calculated safety stock of 15 units give a reorder point of (14 × 2) + 15 = **43 units**. Our [reorder point formula guide](/blog/reorder-point-formula-guide/) walks through this step by step, including the difference from EOQ.' },
+      { type: 'h2', text: 'How to Choose the Right Safety Stock Method' },
+      { type: 'table', caption: 'Which safety stock calculation to use', head: ['Situation', 'Method', 'Why'], rows: [
+        ['Small shop, no statistics', 'Simple (max × max) − (avg × avg)', 'Easy, uses your own history, cautious'],
+        ['Steady supplier, varying sales', 'Z × σd × √L', 'Buffer sized to sales variation'],
+        ['Unreliable supplier and varying sales', 'Z × √(L σd² + d² σL²)', 'Covers both sources of uncertainty'],
+        ['New product with no history', 'A judgement buffer, such as a few days of expected sales', 'No data yet, review often']
+      ] },
+      { type: 'p', text: 'Apply the more careful methods to products where a stockout hurts most. [ABC analysis](/blog/abc-analysis-in-inventory-management/) helps you decide which products those are.' },
+      { type: 'h2', text: 'Common Safety Stock Mistakes' },
+      { type: 'ol', items: [
+        '**Using averages only.** Safety stock exists because of variation, so you must measure it.',
+        '**Ignoring lead time variability.** A late supplier is as dangerous as a busy week.',
+        '**Setting 99% for every item.** The cost of extra stock rises quickly. Use high service levels for key items only.',
+        '**Using old data.** Recalculate after a season, a price change or a new supplier.',
+        '**Treating safety stock as spare stock to sell down.** It is the floor, not surplus.',
+        '**Letting book stock drift.** Wrong counts make the buffer meaningless. See [stock reconciliation](/blog/stock-reconciliation-retail-shop/).',
+        '**Over-protecting slow movers,** which turns the buffer into [dead stock](/blog/how-to-reduce-dead-stock-in-a-retail-shop/).'
+      ] },
+      { type: 'h2', text: 'How Inventory Software Supports Safety Stock' },
+      { type: 'p', text: '**Software gives you the sales history the formula needs and warns you when stock reaches the level you set.** It does not choose the buffer for you.' },
+      { type: 'p', text: 'According to its [inventory management software](/features/inventory-management-software/) page, LocalPOS updates stock on every sale and purchase and lets you set a minimum quantity for each item, which then appears in a low-stock list. Its [sales reporting software](/features/sales-reporting-software/) page describes sales reports by date and item, which you can use to find average and maximum daily sales. You calculate the safety stock and reorder point, then enter the total as the minimum.' },
+      { type: 'callout', title: 'What this article does not claim', text: 'LocalPOS pages do not describe automatic safety stock calculation, demand forecasting, service level settings or supplier lead time tracking, so none is claimed. Prices are not yet published. Ask during a demo if you need these features.' },
+      { type: 'p', text: 'To see stock, sales reports and low-stock alerts in a real shop, [book a free LocalPOS demo](/book-a-demo/).' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'The safety stock calculation turns a guess into a figure. Start with the simple method: highest sales times longest delivery, minus the average. Move to Z × standard deviation × √lead time for important items, and add lead time variability when suppliers are unreliable. Add the result to your reorder point, check it every month and keep your stock counts accurate.' },
+      { type: 'h2', text: 'Frequently Asked Questions About the Safety Stock Formula' }
+    ],
+    faqTitle: 'Questions about the safety stock calculation',
+    faqs: [
+      { q: 'What is the safety stock formula?', a: 'The simple safety stock formula is (maximum daily sales × maximum lead time) − (average daily sales × average lead time). The statistical formula is Z × standard deviation of daily demand × √lead time. Both give the buffer stock needed to avoid stockouts.' },
+      { q: 'What is the safety stock formula with example?', a: 'A store sells 14 units a day on average and 20 at most, with lead times of 2 days on average and 3 at most. Safety stock = (20 × 3) − (14 × 2) = 60 − 28 = 32 units.' },
+      { q: 'What is the safety stock formula with standard deviation?', a: 'Safety stock = Z × σd × √L. With a standard deviation of 4 units, a 2-day lead time and Z of 1.65 for a 95% service level, safety stock is 1.65 × 4 × 1.414 ≈ 9 units.' },
+      { q: 'What is the safety stock formula for service level and Z score?', a: 'Choose a service level, find its Z score, and multiply by the standard deviation of demand and the square root of lead time. Common Z scores are 1.28 for 90%, 1.65 for 95%, 2.05 for 98% and 2.33 for 99%.' },
+      { q: 'What is the safety stock formula for variable demand and lead time?', a: 'Use Z × √(L × σd² + d² × σL²), where d is average daily demand, σd its standard deviation, L average lead time and σL the standard deviation of lead time. It covers both demand and delivery uncertainty.' },
+      { q: 'How do I calculate safety stock in Excel?', a: 'List daily sales in a column, then use =NORM.S.INV(0.95)*STDEV.S(B2:B61)*SQRT(2) for a 95% service level and a 2-day lead time. Replace the range and lead time with your own numbers.' },
+      { q: 'What is the reorder point with safety stock formula?', a: 'Reorder point = (average daily sales × lead time) + safety stock. With daily sales of 14, a 2-day lead time and 15 units of safety stock, the reorder point is 43 units.' },
+      { q: 'What is a good service level for safety stock?', a: 'A 95% service level is a common starting point. Use 98% or 99% only for items where a stockout is very costly, because every extra point of service level needs noticeably more stock.' },
+      { q: 'How often should I recalculate safety stock?', a: 'Review it monthly for fast sellers, and recalculate after a season, a supplier change or a clear shift in sales. Old data leads to a buffer that no longer fits the business.' },
+      { q: 'Is safety stock the same as minimum stock?', a: 'Not exactly. Safety stock is the buffer for uncertainty. A minimum stock level in a shop often equals the reorder point, which is demand during lead time plus safety stock.' },
+      { q: 'Can safety stock cause dead stock?', a: 'Yes, if it is set too high for slow-moving items. Keep the larger buffers for fast and important products, and review slow items often so the buffer does not become unsold stock.' },
+      { q: 'Does LocalPOS calculate safety stock automatically?', a: 'LocalPOS pages do not describe automatic safety stock calculation, so none is claimed. You set a minimum quantity per item and see low-stock items in a list. Ask for a demo to confirm current features.' }
+    ]
+  },
+  'reorder-point-formula-guide': {
+    blocks: [
+      { type: 'p', text: '**The reorder point formula is: reorder point = (average daily sales × supplier lead time in days) + safety stock.** It gives the stock level at which you should place a new order, so the delivery arrives before the shelf is empty. This guide explains the reorder point formula in inventory management with worked examples, how to add safety stock, how it differs from EOQ, and how to set it for every item in a retail shop or distribution business.' },
+      { type: 'p', text: 'A common problem: a grocery shop in Nagpur orders sunflower oil only when the shelf looks empty. The supplier takes two days to deliver, and the oil sells out on day one. Customers leave with a competitor’s bill. With a reorder point, the shop would have ordered when 50 pouches were left, and the new stock would have arrived while 22 were still on the shelf.' },
+      { type: 'callout', title: 'Quick answer: reorder point formula at a glance', text: 'Formula: (average daily sales × lead time in days) + safety stock. Example: 14 pouches a day × 2 days + 22 safety stock = 50. Meaning: when stock falls to 50, place the order. Without safety stock: the formula becomes average daily sales × lead time, and any delay causes a stockout. Check it: every few weeks, as sales and lead times change.' },
+      { type: 'h2', text: 'What Is the Reorder Point Formula in Inventory Management?' },
+      { type: 'p', text: '**The reorder point (ROP) is the stock quantity that triggers a new purchase order, and the reorder point calculation calculates it from your sales speed, your supplier’s delivery time and a buffer.** In everyday shop language, it is the “order now” line. Some businesses call it the reorder level or minimum stock level.' },
+      { type: 'p', text: 'So, what is reorder point formula in plain words? It is a way to find the “order now” number. The idea is simple. While you wait for a delivery, you keep selling. The reorder point must be high enough to cover those sales, plus a cushion for surprises. Order too early and cash sits on the shelf. Order too late and you lose sales.' },
+      { type: 'p', text: 'It answers one question only: **when should I order?** A separate question, how much to order, is covered later in the section on EOQ.' },
+      { type: 'h2', text: 'Stock Reorder Point Formula: The Parts Explained' },
+      { type: 'p', text: '**The stock reorder point formula has three parts: demand during lead time, which is average daily sales multiplied by lead time, and safety stock.**' },
+      { type: 'table', caption: 'reorder point calculation: each part explained', head: ['Part', 'What it means', 'Where to find it'], rows: [
+        ['Average daily sales', 'Units sold in a normal day', 'Sales report: units sold over the last 30 to 90 days divided by the number of days'],
+        ['Lead time (days)', 'Days from placing the order to stock on the shelf', 'Your own purchase records: order date to receipt date'],
+        ['Lead time demand', 'Sales expected while you wait', 'Average daily sales × lead time'],
+        ['Safety stock', 'Extra stock for delays or sudden demand', 'Chosen by you, see the safety stock formula guide'],
+        ['Reorder point', 'The level that triggers an order', 'Lead time demand + safety stock']
+      ] },
+      { type: 'ol', items: [
+        '**Work out average daily sales** from recent real sales, not a guess. Use at least 30 days.',
+        '**Measure the real lead time** from your last few purchases. Use the typical delivery time, not the promised one.',
+        '**Multiply the two** to get demand during lead time.',
+        '**Add safety stock** for delays and demand spikes.',
+        '**Round up** to a whole unit or pack size.'
+      ] },
+      { type: 'h2', text: 'Reorder Point Formula with Example' },
+      { type: 'p', text: '**Take a grocery shop that sells 100 pouches of sunflower oil (1 L) a week, with a supplier who delivers in 2 days.** Every figure is illustrative, for one product only.' },
+      { type: 'table', caption: 'Reorder point formula with example: sunflower oil in a grocery shop', head: ['Step', 'Working', 'Result'], rows: [
+        ['Average daily sales', '100 pouches ÷ 7 days', 'About 14 pouches a day'],
+        ['Lead time', 'Order to delivery', '2 days'],
+        ['Demand during lead time', '14 × 2', '28 pouches'],
+        ['Safety stock', 'Chosen by the owner, about 1.5 days of sales', '22 pouches'],
+        ['Reorder point', '28 + 22', '50 pouches']
+      ] },
+      { type: 'p', text: 'When the stock of sunflower oil drops to 50 pouches, place the order. Over the two days of waiting, about 28 pouches are sold, so the new stock arrives when about 22 remain, which is your safety cushion. This matches the example in our guide to [just-in-time inventory management](/blog/just-in-time-inventory-management/).' },
+      { type: 'p', text: 'A second example for a slower item: a shop sells about 6 bags of rice a day, the wholesaler delivers in 5 days and the owner keeps 12 bags of safety stock. The reorder point is (6 × 5) + 12 = **42 bags**.' },
+      { type: 'h2', text: 'Reorder Point Formula with Safety Stock vs Without Safety Stock' },
+      { type: 'p', text: '**The reorder point formula without safety stock is simply average daily sales × lead time, and it works only if sales and deliveries never vary.** In real shops they do, so most items need the safety stock version.' },
+      { type: 'table', caption: 'Reorder point formula with and without safety stock', head: ['Version', 'Formula', 'Sunflower oil result', 'Risk'], rows: [
+        ['Without safety stock', 'Average daily sales × lead time', '14 × 2 = 28', 'A one-day supplier delay or a busy weekend empties the shelf'],
+        ['With safety stock', '(Average daily sales × lead time) + safety stock', '28 + 22 = 50', 'Covers normal delays and spikes']
+      ] },
+      { type: 'p', text: 'How big should the cushion be? It depends on how much your sales and your supplier’s delivery time vary. The calculation, including the statistical method, is in our [safety stock formula guide](/blog/safety-stock-formula-guide/).' },
+      { type: 'h2', text: 'Reorder Point vs EOQ: What Is the Difference?' },
+      { type: 'p', text: '**The reorder point tells you when to order, and the economic order quantity (EOQ) tells you how much to order.** They work as a pair. Searches for “reorder point formula EOQ” are really asking how the two fit together.' },
+      { type: 'table', caption: 'reorder point calculation and EOQ compared', head: ['Point', 'Reorder point', 'EOQ'], rows: [
+        ['Question answered', 'When do I order?', 'How much do I order?'],
+        ['Main inputs', 'Daily sales, lead time, safety stock', 'Yearly demand, cost per order, holding cost per unit'],
+        ['Formula', '(Daily sales × lead time) + safety stock', '√(2 × yearly demand × order cost ÷ holding cost per unit)'],
+        ['Output', 'A stock level, such as 50 pouches', 'An order size, such as 100 pouches']
+      ] },
+      { type: 'p', text: 'Small shops often skip the EOQ calculation and order a round quantity, such as one week of sales, and use the reorder point to time the order. That is a sensible start.' },
+      { type: 'h2', text: 'How to Set a Reorder Point for Every Product' },
+      { type: 'p', text: '**Start with your fast sellers and your most important items, then extend the reorder point to the rest.** Applying it to every product on day one is too much work. Use [ABC analysis](/blog/abc-analysis-in-inventory-management/) to find the products where a stockout costs the most.' },
+      { type: 'ol', items: [
+        '**List your A items,** the few products that bring most of your sales.',
+        '**Pull 30 to 90 days of sales** for each and calculate average daily sales.',
+        '**Note the real lead time** from each supplier.',
+        '**Choose a safety stock** based on how unreliable the item or supplier is.',
+        '**Calculate the reorder point** and enter it as the minimum stock level.',
+        '**Review monthly.** Seasons, festivals and new suppliers change the numbers.'
+      ] },
+      { type: 'p', text: 'Festival items need an earlier and higher reorder point. If Diwali doubles the daily sales of sweets, the same formula with the festival sales figure gives a much higher number.' },
+      { type: 'h2', text: 'Common Reorder Point Mistakes and How to Fix Them' },
+      { type: 'ol', items: [
+        '**Using the promised lead time,** not the real one. Check your own receipt dates.',
+        '**Ignoring safety stock.** A formula with no cushion fails at the first delay.',
+        '**Never updating the number.** Review it when sales or suppliers change.',
+        '**Mixing units,** such as daily sales in pieces and stock in cartons.',
+        '**Using total sales including one-off bulk orders.** Remove unusual spikes.',
+        '**Counting stock wrongly.** If book stock is wrong, the order is triggered at the wrong time. Regular [stock reconciliation](/blog/stock-reconciliation-retail-shop/) fixes this.',
+        '**Setting the same reorder point for every item.** Each product needs its own.'
+      ] },
+      { type: 'h2', text: 'How Inventory Software Helps You Use the Reorder Point' },
+      { type: 'p', text: '**Software cannot choose your reorder point for you, but it can remind you the moment stock reaches it.** That is the dependable part, because nobody checks every shelf every day.' },
+      { type: 'p', text: 'According to its [inventory management software](/features/inventory-management-software/) page, LocalPOS lets you set a minimum quantity for each item. When stock falls to that level, the item triggers a low-stock alert and appears in a low-stock list so you can reorder before it runs out. Stock falls with every sale and rises with every purchase, so the list stays current. You calculate the reorder point with the formula above and enter it as the minimum. The [purchase management software](/features/purchase-management-software/) page covers raising orders and recording supplier bills.' },
+      { type: 'callout', title: 'What this article does not claim', text: 'LocalPOS pages do not describe automatic reorder point calculation, demand forecasting or automatic purchase orders, so none is claimed. You set the minimum quantity yourself. Prices are not yet published. Ask during a demo if you need these features.' },
+      { type: 'p', text: 'Read more about the wider process in our [inventory management system guide](/blog/inventory-management-system/), and when you order, use a clear [purchase order sample](/blog/purchase-order-sample/). To see low-stock alerts working in a real shop, [book a free LocalPOS demo](/book-a-demo/).' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'The reorder point calculation, (average daily sales × lead time) + safety stock, turns “order when it looks low” into a number. Measure real sales and real lead times, add a sensible cushion, enter the result as the minimum stock level and review it as conditions change. Start with your top-selling items and expand from there.' },
+      { type: 'h2', text: 'Frequently Asked Questions About the Reorder Point Formula' }
+    ],
+    faqTitle: 'Questions about the reorder point calculation',
+    faqs: [
+      { q: 'What is the reorder point formula?', a: 'The reorder point formula is (average daily sales × lead time in days) + safety stock. It gives the stock level at which a new order should be placed, so the delivery arrives before the shelf is empty.' },
+      { q: 'What is the reorder point formula with safety stock?', a: 'It is reorder point = (average daily sales × lead time) + safety stock. With 14 pouches sold daily, a 2-day lead time and 22 pouches of safety stock, the reorder point is 14 × 2 + 22 = 50 pouches.' },
+      { q: 'What is the reorder point formula without safety stock?', a: 'Without safety stock the formula is average daily sales × lead time. It only works if sales and deliveries never vary, so any supplier delay or busy day can cause a stockout. Most items need safety stock.' },
+      { q: 'What is the reorder point formula with an example?', a: 'A shop sells 6 bags of rice a day, the supplier takes 5 days and the owner keeps 12 bags of safety stock. The reorder point is (6 × 5) + 12 = 42 bags. When stock reaches 42, the owner orders.' },
+      { q: 'How do I calculate average daily sales?', a: 'Take the units sold over a recent period, such as 30 to 90 days, and divide by the number of days. Remove one-off bulk orders or unusual spikes so the figure reflects normal selling.' },
+      { q: 'What is the difference between the reorder point and EOQ?', a: 'The reorder point says when to order, based on sales speed, lead time and safety stock. EOQ says how much to order, based on yearly demand, ordering cost and holding cost. They are used together.' },
+      { q: 'What is lead time in the reorder point formula?', a: 'Lead time is the number of days from placing an order to having the stock ready to sell. Use your real recent delivery times from purchase records, not the supplier’s promise.' },
+      { q: 'How often should I update the reorder point?', a: 'Review it at least monthly for fast sellers, and whenever sales, seasons or supplier lead times change. Festival periods usually need a higher reorder point than normal weeks.' },
+      { q: 'Is the reorder point the same as the reorder level?', a: 'In most shops, yes. Reorder point, reorder level and minimum stock level all describe the stock quantity that triggers a new order. Different books use different terms.' },
+      { q: 'Does the reorder point formula work for every product?', a: 'It works best for products with steady, repeat demand. For rare or one-off items, a fixed rule or on-order buying is more practical. Start with your fast sellers and most important items.' },
+      { q: 'How does inventory software help with the reorder point?', a: 'Software tracks stock after every sale and purchase and flags an item when it reaches the minimum you set. It does not choose the number for you, so you calculate the reorder point and enter it.' },
+      { q: 'Does LocalPOS calculate the reorder point automatically?', a: 'LocalPOS pages do not describe automatic reorder point calculation, so none is claimed. You set a minimum quantity for each item, and items at or below it appear in a low-stock list. Ask for a demo to confirm current features.' }
+    ]
+  },
   'credit-note-in-gst-guide': {
     blocks: [
       { type: 'p', text: '**A credit note in GST is a document a supplier issues to reduce the value or tax shown on an earlier tax invoice.** It is used when goods come back, when a discount is given after the sale, when the invoice was overcharged, or when a service turned out to be deficient. This guide explains what a credit note in GST means, when to issue one, the details it must carry, a worked example with CGST, SGST and IGST, and how it affects your GST return.' },
