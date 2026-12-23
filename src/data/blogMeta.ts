@@ -6,6 +6,43 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'credit-note-in-gst-guide',
+    keyword: 'credit note in GST',
+    secondary: [
+      'what is credit note in GST',
+      'debit note and credit note in GST',
+      'sales return debit or credit note in GST',
+      'debit note and credit note in GST with example',
+      'how to check credit note in GST portal',
+      'types of credit note in GST',
+      'format of credit note in GST',
+      'discount credit note in GST',
+      'who can issue credit note in GST',
+      'B2C credit note in GST',
+      'credit note format',
+      'credit note in GST with example',
+      'GST credit note time limit',
+      'credit note vs debit note'
+    ],
+    title: 'Credit Note in GST: Meaning, Format, Example and When to Issue',
+    seoTitle: 'Credit Note in GST: Meaning, Format and Example',
+    seoDescription: 'Credit note in GST explained: what it means, when to issue one, the format and details required, a CGST, SGST and IGST example, and how it affects your return.',
+    category: 'GST & Compliance',
+    date: '2026-12-23',
+    readingMinutes: 11,
+    excerpt: 'A plain guide to the credit note in GST: when a supplier issues one, how it differs from a debit note, the details it must carry, a worked example, the time limit and its effect on GST returns.',
+    tint: 'brand',
+    image: {
+      src: '/blog/credit-note-in-gst-guide.webp',
+      alt: 'Credit note in GST reducing an invoice of ₹11,800 by ₹2,360 with CGST and SGST shown separately',
+      title: 'Credit Note in GST: Meaning, Format, Example and When to Issue',
+      caption: 'A credit note lowers an earlier invoice and shows the reduced value and tax separately (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'gst-billing-software', 'sales-management-software', 'pos-billing-software', 'sales-reporting-software' ]
+  },
+  {
     slug: 'e-way-bill-in-gst-guide',
     keyword: 'e way bill in GST',
     secondary: [

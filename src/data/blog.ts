@@ -6,6 +6,113 @@ import { BLOG_META } from './blogMeta'
  * Titles, SEO fields, dates and cards live in blogMeta.ts. Add a post by adding an entry in both files.
  */
 const CONTENT: Record<string, BlogContent> = {
+  'credit-note-in-gst-guide': {
+    blocks: [
+      { type: 'p', text: '**A credit note in GST is a document a supplier issues to reduce the value or tax shown on an earlier tax invoice.** It is used when goods come back, when a discount is given after the sale, when the invoice was overcharged, or when a service turned out to be deficient. This guide explains what a credit note in GST means, when to issue one, the details it must carry, a worked example with CGST, SGST and IGST, and how it affects your GST return.' },
+      { type: 'p', text: 'A common situation: a hardware shop in Coimbatore sells goods for ₹11,800 including GST. A week later the customer returns a part of the order. The original invoice cannot be erased, so the shop issues a credit note for the returned value and the tax on it. Both sides then show the same corrected figures.' },
+      { type: 'callout', title: 'Quick answer: credit note in GST at a glance', text: 'Issued by: the supplier. Issued for: a sales return, a post-sale discount, an invoice that charged too much, or a deficient service. Must show: a unique number, date, the original invoice details, the value reduced and the tax reduced. Reported in: the supplier’s GST return for the month the note is issued. Time limit: generally 30 November after the end of the financial year of the sale, or the annual return date, whichever is earlier.' },
+      { type: 'callout', title: 'Check against current rules', text: 'This is a general guide written in December 2026, not tax advice. Rules, time limits and return forms change, and some businesses, such as composition taxpayers, follow different rules. Confirm the details for your business with your chartered accountant and on the official [GST portal](https://www.gst.gov.in/).' },
+      { type: 'h2', text: 'What Is a Credit Note in GST?' },
+      { type: 'p', text: '**A credit note in GST is a document issued under Section 34 of the CGST Act by the supplier of goods or services to reduce the taxable value or the tax charged on an earlier invoice.** The rules for its contents are in Rule 53 of the CGST Rules. In short, the invoice is the original bill, and the credit note is the official correction that lowers it.' },
+      { type: 'p', text: 'If you are asking “what is credit note in GST” in simple words: it is a note from the seller that says, “we charged you too much on invoice number X, and here is the amount and tax we are taking off.” The buyer reduces the amount payable, or receives the money back, and both sides adjust their tax records.' },
+      { type: 'p', text: 'It is not a refund by itself. A refund is the payment. The credit note is the paperwork that makes the refund, or the reduced bill, legitimate for GST.' },
+      { type: 'h2', text: 'When Can a Credit Note Be Issued Under GST?' },
+      { type: 'p', text: '**A supplier can issue a credit note when the taxable value or the tax charged on an invoice is more than it should have been, when goods are returned, or when services are found deficient.** These are the common cases:' },
+      { type: 'table', caption: 'Types of credit note in GST and when each is issued', head: ['Type', 'When it is issued', 'Example'], rows: [
+        ['Sales return', 'The buyer returns all or part of the goods', 'A customer returns 2 of 10 packs'],
+        ['Post-sale discount', 'A discount is given after the invoice, under conditions', 'A volume rebate agreed in advance'],
+        ['Excess value charged', 'The invoice showed a higher price than agreed', 'A price of ₹1,200 billed instead of ₹1,000'],
+        ['Excess tax charged', 'A higher rate or amount of tax was charged', 'GST at 18% charged where 12% applied'],
+        ['Deficient service', 'The service fell short and the fee is reduced', 'A reduced fee after a delayed delivery'],
+        ['Goods or services not supplied', 'Part of the invoiced supply never happened', 'An item billed but not dispatched']
+      ] },
+      { type: 'p', text: 'A discount credit note in GST needs extra care. A discount given after the sale reduces the taxable value only if it was agreed at or before the time of supply and is linked to specific invoices. Otherwise the tax on the original value may still apply. Ask your accountant before you give a discount that is not on the original bill.' },
+      { type: 'h2', text: 'Credit Note vs Debit Note in GST: What Is the Difference?' },
+      { type: 'p', text: '**A credit note reduces the amount on an earlier invoice, and a debit note increases it. Under GST, both are issued by the supplier.** This surprises many owners, because in everyday accounting a buyer also raises a debit note to send goods back.' },
+      { type: 'table', caption: 'Debit note and credit note in GST: key differences', head: ['Point', 'Credit note', 'Debit note'], rows: [
+        ['Effect on the invoice', 'Reduces the taxable value or tax', 'Increases the taxable value or tax'],
+        ['Issued by', 'The supplier', 'The supplier'],
+        ['Typical reason', 'Sales return, discount, overcharge', 'Undercharge, extra freight, price rise after sale'],
+        ['Supplier’s tax liability', 'Goes down, if the conditions are met', 'Goes up'],
+        ['Buyer’s input tax credit', 'Reduced by the tax on the credit note', 'Increased by the tax on the debit note'],
+        ['Format page', '[Credit note format](/credit-note-format/)', '[Debit note format](/debit-note-format/)']
+      ] },
+      { type: 'p', text: '**Sales return debit or credit note in GST: which one applies?** A credit note. When a customer returns goods, the original seller issues the credit note. The buyer’s own “debit note” for a purchase return is a business record to claim the amount back. It is not the document the GST law uses to reduce tax. Our guide to [purchase return management](/blog/purchase-return-management/) shows the buyer’s side of this process.' },
+      { type: 'h2', text: 'Credit Note Format in GST: What Must It Contain?' },
+      { type: 'p', text: '**A GST credit note must carry the supplier’s details, a unique serial number, the date, the recipient’s details, the original invoice number and date, the value and tax being reduced, and a signature.** These are the particulars listed in Rule 53 of the CGST Rules, in plain terms:' },
+      { type: 'ol', items: [
+        '**Supplier details:** name, address and GSTIN.',
+        '**Document type:** the words “Credit Note” clearly shown.',
+        '**Serial number:** a unique number in a running series, not repeated in the financial year.',
+        '**Date of issue** of the credit note.',
+        '**Recipient details:** name, address and GSTIN if registered. For an unregistered buyer, the name, address and state code.',
+        '**Original invoice:** the number and date of the tax invoice being corrected.',
+        '**Goods or services:** description with HSN or SAC code.',
+        '**Value reduced:** the taxable value of the amount being credited.',
+        '**Tax reduced:** the rate and amount of CGST, SGST, IGST and cess, shown separately.',
+        '**Place of supply** and the signature or digital signature of the supplier.'
+      ] },
+      { type: 'p', text: 'The format of credit note in GST is not fixed, but these fields are. A ready-made [credit note format](/credit-note-format/) saves time. Compare it with the tax invoice fields in our guide to the [GST invoice format in India](/blog/gst-invoice-format-in-india/), since a credit note mirrors the invoice it corrects.' },
+      { type: 'h2', text: 'Credit Note in GST with Example' },
+      { type: 'p', text: '**Take a retailer in Tamil Nadu who sold goods to a business customer in the same state for a taxable value of ₹10,000 plus 18% GST.** The customer later returns goods with a taxable value of ₹2,000. Every figure here is illustrative. This debit note and credit note in GST with example covers the credit side; a debit note works the same way in reverse, adding tax instead of removing it.' },
+      { type: 'table', caption: 'Credit note in GST example: sales return within the same state', head: ['Line', 'Original invoice', 'Credit note', 'Net after credit note'], rows: [
+        ['Taxable value', '₹10,000', '₹2,000', '₹8,000'],
+        ['CGST at 9%', '₹900', '₹180', '₹720'],
+        ['SGST at 9%', '₹900', '₹180', '₹720'],
+        ['Invoice total', '₹11,800', '₹2,360', '₹9,440']
+      ] },
+      { type: 'p', text: 'The credit note total of ₹2,360 is what the customer gets back or adjusts against future bills. The supplier’s output tax falls by ₹360 (₹180 CGST plus ₹180 SGST), and the customer’s input tax credit falls by the same ₹360.' },
+      { type: 'p', text: 'For a sale to another state, the tax appears as IGST instead. The same return would show IGST of ₹360 at 18% on ₹2,000, and the same total of ₹2,360. You can check such splits with our free [GST calculator](/gst-calculator/).' },
+      { type: 'h2', text: 'How Does a Credit Note Affect Your GST Return?' },
+      { type: 'p', text: '**The supplier reports a credit note in the GST return for the month in which it is issued, and it reduces the supplier’s tax liability for that month. The buyer reverses the matching input tax credit.** The tax effect follows the credit note, not the date of the original sale.' },
+      { type: 'ul', items: [
+        '**Supplier side:** report the credit note in the credit and debit notes section of GSTR-1. It then flows into the tax payable in GSTR-3B.',
+        '**Buyer side:** a credit note shows up in the buyer’s auto-generated statements. The buyer reduces the input tax credit claimed on that invoice.',
+        '**Time limit:** the credit note generally has to be declared by 30 November following the end of the financial year of the original supply, or by the date of the annual return, whichever is earlier. After that, the tax reduction may be lost.',
+        '**Passing on the tax:** the supplier can reduce the tax liability only if the buyer’s credit is reduced in step. If the supplier already kept the tax benefit, the reduction can be refused.',
+        '**E-invoicing:** a business that must issue e-invoices also reports its credit notes on the e-invoice system.'
+      ] },
+      { type: 'p', text: '**How to check credit note in GST portal?** A supplier can see the credit notes they have filed in their GSTR-1 details. A buyer sees the supplier’s credit notes in the auto-drafted statement for the month after it is filed. Menus on the portal change, so use the returns dashboard and your accountant’s guidance.' },
+      { type: 'h2', text: 'B2C Credit Note in GST: Is It Needed?' },
+      { type: 'p', text: '**Yes. A credit note is needed for a B2C sale too when the invoice value or tax must be reduced after the sale.** A shop selling to walk-in customers may handle returns often, and each one that changes the tax should be recorded.' },
+      { type: 'p', text: 'For an unregistered customer, the credit note shows the name, address and state code instead of a GSTIN, and it is reported in the supplier’s return under unregistered sales. Many shops give cash back at the counter for a small return, so the credit note must still be created to correct the sale and the tax.' },
+      { type: 'h2', text: 'Common Credit Note Mistakes in GST and How to Avoid Them' },
+      { type: 'ol', items: [
+        '**Editing the original invoice** after it is issued. Issue a credit note instead.',
+        '**Missing the original invoice number and date** on the credit note.',
+        '**Wrong tax split:** showing CGST and SGST where the sale was inter-state and needed IGST.',
+        '**Issuing too late**, after the time limit has passed.',
+        '**Giving an informal discount** with no credit note, so the tax stays on the full value.',
+        '**Reusing or skipping serial numbers.** Keep a clean running series.',
+        '**Not telling the buyer.** The buyer needs the credit note to reverse the credit.',
+        '**Reporting in the wrong month.** Report it for the month it is issued.'
+      ] },
+      { type: 'h2', text: 'How Billing Software Helps You Issue Credit Notes Correctly' },
+      { type: 'p', text: '**Billing software helps because a return is recorded against the original bill, so the value, tax split and stock are corrected together, not retyped.** Most credit note errors come from copying numbers by hand.' },
+      { type: 'p', text: 'According to its [sales management software](/features/sales-management-software/) page, LocalPOS lets you record a return against the original bill, and stock and the customer’s balance adjust together. Its [GST billing software](/features/gst-billing-software/) page describes GSTIN, HSN codes, tax rates and the CGST, SGST or IGST split on each invoice, which are the same fields a credit note repeats. Read more in our guide to [GST invoice billing software](/blog/gst-invoice-billing-software-guide/).' },
+      { type: 'callout', title: 'What this article does not claim', text: 'LocalPOS pages do not describe GST return filing, automatic GSTR-1 reporting of credit notes or e-invoice (IRN) generation, so none of them is claimed here. LocalPOS keeps the bill, return and tax records accurate; filing returns stays with you and your accountant. Prices are not yet published. Ask during a demo if you need a specific credit note format.' },
+      { type: 'p', text: 'If goods also travel back to you, check whether an e-way bill is needed, as explained in our [e-way bill in GST guide](/blog/e-way-bill-in-gst-guide/). To see returns and credit notes handled in a real shop, [book a free LocalPOS demo](/book-a-demo/).' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'A GST credit note is the supplier’s official way to lower an invoice after the sale. Issue it for returns, agreed post-sale discounts, overcharges and deficient services. Include the original invoice details, show the reduced value and tax separately, use a clean number series, report it in the month of issue and respect the time limit. Both sides then keep matching tax records.' },
+      { type: 'p', text: 'Rules and time limits change, so confirm them with your accountant. Done well, a credit note keeps customers happy and your GST records clean.' },
+      { type: 'h2', text: 'Frequently Asked Questions About Credit Note in GST' }
+    ],
+    faqTitle: 'Questions about credit notes in GST',
+    faqs: [
+      { q: 'What is a credit note in GST?', a: 'A GST credit note is a document the supplier issues under Section 34 of the CGST Act to reduce the taxable value or tax on an earlier invoice. It is used for returns, post-sale discounts, overcharges and deficient services.' },
+      { q: 'Who can issue credit note in GST?', a: 'The supplier of the goods or services issues it. The buyer cannot issue a GST credit note. A buyer can raise a debit note in their own books for a purchase return, but that is not the GST document that reduces tax.' },
+      { q: 'What is the difference between a debit note and a credit note in GST?', a: 'A credit note reduces the value or tax of an earlier invoice, and a debit note increases it. Under GST, the supplier issues both. A credit note lowers the buyer’s input tax credit, and a debit note raises it.' },
+      { q: 'Is a sales return a debit note or a credit note in GST?', a: 'A sales return is handled with a credit note issued by the seller. The buyer’s debit note for a purchase return is a business record, not the GST document that reduces the tax on the original sale.' },
+      { q: 'What details must a credit note contain?', a: 'It must show the supplier’s name, address and GSTIN, the words credit note, a unique serial number, the date, the recipient details, the original invoice number and date, the description with HSN or SAC, the reduced value and tax, the place of supply and a signature.' },
+      { q: 'What are the types of GST credit note?', a: 'Common types are a sales return, a post-sale discount, a correction for excess value or excess tax charged, a reduction for a deficient service, and a reduction for goods or services not supplied. Each lowers the original invoice.' },
+      { q: 'What is the GST credit note time limit?', a: 'A credit note generally has to be declared in a return by 30 November after the end of the financial year of the original supply, or by the date of the annual return, whichever is earlier. Check the current rule with your accountant.' },
+      { q: 'How do I show a credit note in my GST return?', a: 'The supplier reports it in the credit and debit notes section of GSTR-1 for the month it is issued, and it reduces the tax payable in GSTR-3B. The buyer reduces the input tax credit on that invoice.' },
+      { q: 'Do I need a credit note for B2C sales?', a: 'Yes, if the value or tax on a B2C invoice is reduced after the sale. For an unregistered buyer, the credit note shows name, address and state code, and it is reported under unregistered sales.' },
+      { q: 'Can I give a discount GST credit note?', a: 'Yes, but a post-sale discount reduces the taxable value only if it was agreed at or before the supply and is linked to specific invoices. Without that, the tax on the full original value may still apply. Ask your accountant.' },
+      { q: 'How do I check a credit note on the GST portal?', a: 'A supplier can see the credit notes filed in their GSTR-1 details. A buyer sees them in the auto-drafted statement for the relevant month after the supplier files. Portal menus change, so use the returns dashboard.' },
+      { q: 'Can LocalPOS issue credit notes?', a: 'LocalPOS lets you record a return against the original bill, with stock and the customer balance adjusting together. Its pages do not describe GST return filing or e-invoice generation, so those are not claimed. Ask for a demo to see the credit note layout.' }
+    ]
+  },
   'e-way-bill-in-gst-guide': {
     blocks: [
       { type: 'p', text: '**An e-way bill in GST is an electronic document that must travel with a consignment of goods worth more than ₹50,000 while it moves by road, rail, air or ship.** It records what is being moved, who sent it, who will receive it and which vehicle carries it, so tax officers can check a vehicle on the road without opening the load. This guide explains the e-way bill limit, validity, rules, how to generate one, and how to cancel or extend it, in plain language for shop owners, traders and distributors.' },
