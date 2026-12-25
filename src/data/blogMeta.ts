@@ -6,6 +6,41 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'online-billing-software-guide',
+    keyword: 'online billing software',
+    secondary: [
+      'what is online billing software',
+      'online billing software India',
+      'online billing software for small business',
+      'online billing software for retail shop',
+      'online billing software with GST',
+      'GST online billing software',
+      'best online billing software',
+      'online billing software with barcode scanner',
+      'cloud billing software',
+      'desktop billing software',
+      'GST invoicing',
+      'multi-store'
+    ],
+    title: 'Online Billing Software: Features, Benefits and How to Choose',
+    seoTitle: 'Online Billing Software: Features and How to Choose',
+    seoDescription: 'Online billing software explained: how it works, online vs desktop billing, GST and barcode features, questions to ask a vendor and how to choose the best one.',
+    category: 'Billing',
+    date: '2026-12-25',
+    readingMinutes: 11,
+    excerpt: 'What online billing software is, how it works, how it compares with desktop billing, the GST and barcode features to check, the questions to ask a vendor and a simple way to choose.',
+    tint: 'brand',
+    image: {
+      src: '/blog/online-billing-software-guide.webp',
+      alt: 'Online billing software showing a GST invoice synced across a laptop, tablet and phone through the cloud',
+      title: 'Online Billing Software: Features, Benefits and How to Choose',
+      caption: 'Online billing software keeps one set of invoices, stock and customer records for every device (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'pos-billing-software', 'gst-billing-software', 'inventory-management-software', 'multi-store-management-software' ]
+  },
+  {
     slug: 'safety-stock-formula-guide',
     keyword: 'safety stock formula',
     secondary: [
