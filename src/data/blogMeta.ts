@@ -6,6 +6,41 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'billing-software-with-inventory-guide',
+    keyword: 'billing software with inventory',
+    secondary: [
+      'billing and inventory software',
+      'billing software with inventory management',
+      'retail billing software with inventory',
+      'GST billing software with inventory',
+      'billing and inventory software for small business',
+      'best billing and inventory software',
+      'multi store billing and inventory software',
+      'POS billing and inventory software',
+      'stock adjustments',
+      'low-stock alerts',
+      'purchase records',
+      'dead stock'
+    ],
+    title: 'Billing Software with Inventory: Features to Check Before You Buy',
+    seoTitle: 'Billing Software with Inventory: What to Check Before You Buy',
+    seoDescription: 'Billing software with inventory explained: how it works, billing-only vs combined systems, GST and stock features, vendor questions and how to choose the right one.',
+    category: 'Billing',
+    date: '2026-12-29',
+    readingMinutes: 12,
+    excerpt: 'What billing software with inventory does, how it differs from billing-only tools, the stock and GST features to check, questions to ask a vendor and a simple way to choose.',
+    tint: 'gold',
+    image: {
+      src: '/blog/billing-software-with-inventory-guide.webp',
+      alt: 'Billing software with inventory showing a GST bill reducing stock levels automatically',
+      title: 'Billing Software with Inventory: Features to Check Before You Buy',
+      caption: 'In billing software with inventory, saving a bill reduces stock and saving a purchase adds to it (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'pos-billing-software', 'inventory-management-software', 'barcode-billing-software', 'purchase-management-software' ]
+  },
+  {
     slug: 'online-billing-software-guide',
     keyword: 'online billing software',
     secondary: [

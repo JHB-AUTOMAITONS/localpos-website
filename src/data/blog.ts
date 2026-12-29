@@ -6,6 +6,136 @@ import { BLOG_META } from './blogMeta'
  * Titles, SEO fields, dates and cards live in blogMeta.ts. Add a post by adding an entry in both files.
  */
 const CONTENT: Record<string, BlogContent> = {
+  'billing-software-with-inventory-guide': {
+    blocks: [
+      { type: 'p', text: '**Billing software with inventory is a single system that prepares your bills and keeps your stock count up to date at the same time, so every sale reduces stock and every purchase adds to it without a second entry.** For a shop, wholesaler, restaurant or pharmacy, it replaces the separate bill book, stock register and purchase notes with one set of records. This guide explains what billing software with inventory does, how it differs from billing-only tools, the features to check, the questions to ask a vendor and how to choose the right billing and inventory software for your business.' },
+      { type: 'p', text: 'A common situation: a hardware shop in Salem prints bills from one program and tracks stock in an Excel sheet. At the end of the week the sheet says 40 packets of fasteners are left and the shelf shows 26. Somebody forgot to update the sheet after a busy Saturday. A combined system would have reduced the stock at the moment each bill was saved.' },
+      { type: 'callout', title: 'Quick answer: billing software with inventory at a glance', text: 'What it does: creates GST bills and updates stock on every sale, purchase and return. Why choose it: one entry instead of two, live stock, low-stock alerts and sales reports from the same data. Check before buying: item variants and units, barcode scanning, purchase records, stock adjustments, GST handling, multi-store support and data export. Best for: businesses that sell physical items and want to stop reconciling bills against a separate stock sheet.' },
+      { type: 'callout', title: 'How this guide treats LocalPOS', text: 'General advice and LocalPOS facts are kept apart. Everything said about LocalPOS comes from its own feature pages. Anything those pages do not describe, such as offline use, backups, a mobile app, automatic reordering, demand forecasting or prices, is not claimed and is listed as a question to ask in a demo. Tax rules change, so confirm GST details with your chartered accountant.' },
+      { type: 'h2', text: 'What Is Billing Software with Inventory?' },
+      { type: 'p', text: '**Billing software with inventory, also called billing and inventory software, is a program that combines invoicing and stock control, so the item you bill is the same item whose stock goes down.** The bill and the stock record are created from one entry, not typed twice into two tools.' },
+      { type: 'p', text: 'The idea is simple. You save each product once, with its price, tax rate and opening stock. At the counter you pick or scan the item. The bill totals itself, and stock falls by the quantity sold. When goods arrive from a supplier, you record the purchase and stock rises. A return puts the item back.' },
+      { type: 'p', text: 'A POS billing and inventory software setup adds a barcode scanner and a receipt printer at the counter. It is different from a basic invoice maker, which only prints a document, and from a stock-only program, which cannot bill. The value is in the connection between the two.' },
+      { type: 'h2', text: 'Billing Only vs Billing with Inventory: What Is the Difference?' },
+      { type: 'p', text: '**A billing-only tool prints invoices and records payments, while a combined system also tracks the quantity of every item, so it can tell you what is left, what to reorder and what has stopped selling.**' },
+      { type: 'table', caption: 'Billing-only software compared with billing software with inventory', head: ['Point', 'Billing only', 'Billing with inventory'], rows: [
+        ['Stock after a sale', 'Not updated, you edit a separate sheet', 'Reduced automatically'],
+        ['Stock after a purchase', 'Not recorded', 'Added when you record the purchase'],
+        ['Low-stock warning', 'None', 'Items below their minimum are listed'],
+        ['Returns', 'Bill adjusted, stock unchanged', 'Item goes back into stock'],
+        ['Stock value', 'Needs a separate calculation', 'Shown from the same records'],
+        ['Reports', 'Sales only', 'Sales, stock and purchase reports'],
+        ['Double entry', 'Yes, every bill is typed twice', 'No']
+      ] },
+      { type: 'p', text: 'If you sell services only, a billing-only tool may be enough. If you sell physical goods, the stock side usually pays for itself in fewer stockouts and fewer counting arguments. See our comparison of [manual billing vs POS billing software](/blog/manual-billing-vs-pos-billing-software/) for the step before this.' },
+      { type: 'h2', text: 'How Does Billing Software with Inventory Work?' },
+      { type: 'p', text: '**It works by linking each bill line to an item record, so saving a bill reduces that item’s stock, and saving a purchase increases it.**' },
+      { type: 'ol', items: [
+        '**Add your items** with name, price, GST rate, HSN code, unit and opening stock.',
+        '**Add suppliers and customers** so purchases and sales are tied to them.',
+        '**Record purchases** when goods arrive. Stock goes up.',
+        '**Bill at the counter** by searching or scanning items. Stock goes down as each bill is saved.',
+        '**Handle returns and adjustments.** A return restores stock, and damage or loss is recorded with a reason.',
+        '**Watch low-stock items** and reorder before the shelf is empty.',
+        '**Read the reports** for sales, purchases and stock value.'
+      ] },
+      { type: 'p', text: 'In one line: **purchase → stock in → sale → stock out → report.** Every step uses the same item list, which is why the numbers agree.' },
+      { type: 'h2', text: 'Key Features to Check in Billing Software with Inventory Management' },
+      { type: 'p', text: '**Good billing software with inventory management links fast counter billing with accurate stock control, so check both halves, not only the billing screen.** Use this as a buying checklist:' },
+      { type: 'table', caption: 'Features to check in billing and inventory software', head: ['Feature', 'Why it matters', 'What to look for'], rows: [
+        ['Item master', 'Every bill and stock count starts here', 'Categories, bulk entry, units such as kg, litre or box'],
+        ['Variants', 'Sizes and colours need separate stock', 'One item with variants, not duplicates'],
+        ['Barcode scanning', 'Faster, fewer typing errors', 'Scanner support and label printing for loose items'],
+        ['Low-stock alerts', 'Prevents empty shelves', 'A minimum quantity per item and a clear list'],
+        ['Purchase records', 'Stock must rise when goods arrive', 'Purchase entry, supplier bills, purchase returns'],
+        ['Stock adjustments', 'Damage and loss are real', 'Adjustments with a reason and a recount option'],
+        ['Stock value', 'Shows cash tied up in stock', 'Value at cost and at selling price'],
+        ['Reports', 'Decisions need data', 'Sales by item, date and customer, stock and tax reports'],
+        ['Multi-store', 'Growth means more locations', 'Per-store stock and transfers between stores']
+      ] },
+      { type: 'p', text: 'For a deeper look at the stock half, read our guide to an [inventory management system](/blog/inventory-management-system/), and see how to [reconcile stock](/blog/stock-reconciliation-retail-shop/) when the book and the shelf disagree.' },
+      { type: 'h2', text: 'GST Billing Software with Inventory: What to Check' },
+      { type: 'p', text: '**GST billing software with inventory should hold the HSN code and GST rate on each item, apply them on every bill and split the tax into CGST and SGST or IGST by place of supply, while keeping stock correct.** The tax and stock data live on the same item record, which keeps them consistent.' },
+      { type: 'ul', items: [
+        '**GSTIN, HSN and rate per item,** entered once and reused on every invoice.',
+        '**Tax inclusive and exclusive pricing,** so MRP goods and B2B goods both work.',
+        '**A running invoice series** with no gaps or duplicates.',
+        '**Returns recorded against the original bill,** with stock and tax corrected together. See our guide on [credit notes in GST](/blog/credit-note-in-gst-guide/).',
+        '**Tax reports** by rate and HSN for your accountant.'
+      ] },
+      { type: 'p', text: 'Ask what is not included. Many products do not file returns or generate e-way bills and e-invoices on their own. Our [e-way bill guide](/blog/e-way-bill-in-gst-guide/) explains when goods movement needs one, and the [GST invoice billing software guide](/blog/gst-invoice-billing-software-guide/) covers invoice features in detail.' },
+      { type: 'h2', text: 'Retail Billing Software with Inventory for Different Businesses' },
+      { type: 'p', text: '**The right combination of billing and stock features depends on what you sell.** A grocery needs speed and units. A garment shop needs variants. A pharmacy needs expiry attention. Use this table to shortlist.' },
+      { type: 'table', caption: 'What to look for in retail billing software with inventory by business type', head: ['Business', 'What matters most', 'Ask the vendor'], rows: [
+        ['Grocery or supermarket', 'Fast scanning, units, low-stock lists', 'How quickly does a 30-item bill finish?'],
+        ['Garment or footwear', 'Size and colour variants', 'Is stock tracked per variant?'],
+        ['Hardware or wholesale', 'Large item lists, credit sales, purchase entry', 'How are customer dues and supplier bills tracked?'],
+        ['Pharmacy', 'Batch and expiry visibility', 'Are batches and expiry tracked, or not?'],
+        ['Restaurant', 'Table billing, ingredient stock', 'Is recipe-level stock supported?'],
+        ['Jewellery', 'Weight, purity, making charges', 'Is stock tracked by weight?']
+      ] },
+      { type: 'p', text: 'If a feature in the third column matters to you, test it in a demo before you buy. The [retail billing software](/solutions/retail-billing-software/), [medical store billing software](/solutions/medical-store-billing-software/) and [supermarket billing software](/solutions/supermarket-billing-software/) pages show how LocalPOS describes each case.' },
+      { type: 'h2', text: 'Multi Store Billing and Inventory Software' },
+      { type: 'p', text: '**Multi store billing and inventory software keeps each branch’s stock separate while letting the owner see all of them, and records stock moving between branches.** Without it, owners juggle one file per shop and discover stockouts late.' },
+      { type: 'p', text: 'Check whether each store has its own stock, whether transfers between stores are recorded as a transfer, not a sale and a purchase, and whether reports can be viewed by store or together. If your branches have different GSTINs, stock moved between them is generally treated as a supply with its own documents, so ask your accountant. Our guide on [managing stock across multiple shop branches](/blog/how-to-manage-stock-across-multiple-shop-branches/) goes further, and the [multi store management software](/features/multi-store-management-software/) page describes the LocalPOS approach.' },
+      { type: 'h2', text: 'Problems That Billing and Inventory Software for Small Business Solves' },
+      { type: 'ul', items: [
+        '**Stock mismatch:** the register says one number and the shelf another. One system updated on each sale narrows the gap.',
+        '**Double entry:** typing the same sale into a bill program and a stock sheet.',
+        '**Stockouts:** low-stock alerts flag items before they vanish from the shelf.',
+        '**Overbuying and dead stock:** sales reports show what is not moving. See [how to reduce dead stock](/blog/how-to-reduce-dead-stock-in-a-retail-shop/).',
+        '**Slow month-end:** stock value and sales are already in the system.',
+        '**Staff errors:** prices and tax rates are saved, not remembered.'
+      ] },
+      { type: 'p', text: 'These are possible gains, not guaranteed results. A tool cannot fix wrong opening stock or wrong prices, so count your stock and clean your item list before you start.' },
+      { type: 'h2', text: 'Questions to Ask Before You Buy Billing Software with Inventory' },
+      { type: 'table', caption: 'Questions to ask a vendor of billing and inventory software', head: ['Topic', 'Why it matters', 'What to ask'], rows: [
+        ['Stock accuracy', 'The whole point of the system', 'Does every sale, purchase and return update stock automatically?'],
+        ['Variants and units', 'Matches how you sell', 'Can I sell by kg, box and piece, and by size and colour?'],
+        ['Barcode and printer', 'Counter speed', 'Which scanners and printers work, and can I print labels?'],
+        ['Data import', 'Moving from Excel', 'Can I import my item list and opening stock?'],
+        ['Data export', 'You must be able to leave', 'Can I export items, customers and invoices?'],
+        ['Internet and backups', 'Cloud tools need a connection', 'What happens when the internet drops, and how is data backed up?'],
+        ['Support', 'Billing cannot wait', 'Who helps, when and in which language?'],
+        ['Pricing', 'Limits change the real cost', 'What does the plan include and what costs extra?']
+      ] },
+      { type: 'h2', text: 'How to Choose the Best Billing and Inventory Software' },
+      { type: 'p', text: '**The best billing and inventory software is the one that matches how you sell, keeps stock right on your busiest day and is supported when something goes wrong.** A ranking written for another shop rarely fits yours.' },
+      { type: 'ol', items: [
+        '**Describe your business:** items, counters, staff, payment types and locations.',
+        '**List must-have features** from the checklist above.',
+        '**Count your stock first,** so the opening balance is correct.',
+        '**Ask for a demo with your own items,** not sample data.',
+        '**Test hard cases:** a return, a split payment, a variant item, a low-stock alert.',
+        '**Compare data export, support and plan limits** in writing.',
+        '**Start at one counter,** then expand.'
+      ] },
+      { type: 'p', text: 'For broader comparisons, read our guides on [the best billing software for small business](/blog/best-billing-software-for-small-business/), [online billing software](/blog/online-billing-software-guide/) and [how to choose the best POS billing software](/blog/how-to-choose-the-best-pos-billing-software/). If you are still on a paper register, see [moving from a stock register to software](/blog/moving-from-a-stock-register-to-software/).' },
+      { type: 'h2', text: 'How LocalPOS Combines Billing and Inventory' },
+      { type: 'p', text: '**LocalPOS is billing and POS software in which every bill and purchase updates stock.** According to its [inventory management software](/features/inventory-management-software/) page, each sale takes stock out and each purchase puts it back, you can set a minimum for every item and see a list of what needs reordering, handle variants and units such as sizes, colours, kg or boxes, and record damage, loss or a recount as a stock adjustment with a reason. It also shows stock value at cost and at selling price.' },
+      { type: 'p', text: 'On the billing side, the [POS billing software](/features/pos-billing-software/) and [barcode billing software](/features/barcode-billing-software/) pages describe fast counter billing and barcode scanner support, and the [purchase management software](/features/purchase-management-software/) page covers purchase orders, supplier bills and returns. The [sales reporting software](/features/sales-reporting-software/) page lists sales reports by date, item, customer or staff.' },
+      { type: 'callout', title: 'What this article does not claim', text: 'LocalPOS pages do not describe offline billing, data backups, a dedicated mobile app, automatic reordering, demand forecasting, batch and expiry tracking, e-invoice (IRN) generation, e-way bill generation or GST return filing, so none is claimed here. Prices are not yet published; see the [pricing page](/pricing/) for updates. Ask about any of these in a demo if they matter to you.' },
+      { type: 'p', text: 'To see billing and stock move together with your own items, [book a LocalPOS demo](/book-a-demo/).' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'Billing software with inventory removes the double entry between your bills and your stock sheet. Each sale, purchase and return updates one set of records, so you can see what is left, what to reorder and what is not selling. Check items and variants, barcode support, purchases, adjustments, GST handling, reports and multi-store options. Ask about internet outages, data export and support, and test the system with your own items before you commit.' },
+      { type: 'h2', text: 'Frequently Asked Questions About Billing Software with Inventory' }
+    ],
+    faqTitle: 'Questions about billing software with inventory',
+    faqs: [
+      { q: 'What is billing software with inventory?', a: 'It is a single system that creates bills and tracks stock together. Each sale reduces the stock of the items billed, each purchase adds stock, and a return puts items back, so you enter each transaction once.' },
+      { q: 'What is the difference between billing software and billing software with inventory?', a: 'Billing-only software prints invoices and records payments. A combined system also tracks the quantity of every item, shows low stock, records purchases and gives stock reports from the same data, so you do not keep a separate stock sheet.' },
+      { q: 'How does billing software with inventory management work?', a: 'You save items with prices, tax rates and opening stock. Bills reduce stock when saved, purchases increase it, returns restore it, and adjustments record damage or loss. Reports then show sales, purchases and stock from the same records.' },
+      { q: 'Is billing and inventory software suitable for small businesses?', a: 'Yes, especially for shops that sell physical goods. A small shop gains most from not rewriting bills, guessing stock or keeping a separate register. A computer or tablet is enough to start, and a scanner and printer can be added later.' },
+      { q: 'What should GST billing software with inventory include?', a: 'It should store the HSN code and GST rate on each item, split tax into CGST, SGST or IGST by place of supply, keep a running invoice series, record returns against the original bill and give tax reports, while updating stock on each sale.' },
+      { q: 'Can billing and inventory software work with a barcode scanner?', a: 'Usually yes. A scanner finds the item by its barcode and adds it to the bill, and stock updates when the bill is saved. Confirm scanner support and label printing for loose items before you buy.' },
+      { q: 'Does multi store billing and inventory software track each branch separately?', a: 'It should. Each store keeps its own stock, and transfers between stores are recorded as transfers. Ask whether reports can be viewed per store and together, and check GST treatment with your accountant if branches have different GSTINs.' },
+      { q: 'How do I choose the best billing and inventory software?', a: 'Describe how you sell, list must-have features, count your stock, ask for a demo with your own items, test returns and variants, and compare support, data export and plan limits in writing. The best choice fits your shop.' },
+      { q: 'Can I move from Excel to billing software with inventory?', a: 'Yes. Clean your item list, count your stock for the opening balance, and ask the vendor whether items can be imported or added in bulk. Run old and new side by side at one counter for a few days.' },
+      { q: 'What stock features should billing software have?', a: 'Look for live stock after every sale and purchase, low-stock alerts, variants and units, stock adjustments with reasons, stock value and purchase records. These keep the shelf and the records matching.' },
+      { q: 'Does billing software with inventory file GST returns?', a: 'Not always. Many products produce invoices and tax reports but do not file returns, generate e-invoices or create e-way bills. Ask exactly what is included, and keep your accountant involved.' },
+      { q: 'Does LocalPOS include inventory with billing?', a: 'Yes. In LocalPOS each sale takes stock out and each purchase puts it back, with low-stock alerts, variants, units and stock adjustments. Its pages do not describe offline use, backups, a mobile app or automatic reordering, so ask about those in a demo.' }
+    ]
+  },
   'online-billing-software-guide': {
     blocks: [
       { type: 'p', text: '**Online billing software is billing software that runs over the internet, so you create GST invoices, record payments and track stock from any device with a browser, with your data stored online instead of on one computer.** For a shop or small business in India, it replaces the bill book, the desktop program and the separate stock register with one login. This guide explains what online billing software is, how it works, how it compares with desktop billing software, the features to check, the questions to ask a vendor and how to choose the best online billing software for your business.' },
