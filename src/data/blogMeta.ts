@@ -6,6 +6,41 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'mobile-shop-billing-software-guide',
+    keyword: 'mobile shop billing software',
+    secondary: [
+      'mobile shop software',
+      'mobile shop management software',
+      'mobile shop billing software with IMEI',
+      'mobile phone shop GST billing',
+      'mobile accessories shop billing software',
+      'mobile repair shop billing',
+      'best mobile shop billing software',
+      'IMEI tracking',
+      'mobile shop software in Excel',
+      'barcode billing',
+      'low-stock alerts',
+      'dead stock'
+    ],
+    title: 'Mobile Shop Billing Software: GST, IMEI and Features to Check',
+    seoTitle: 'Mobile Shop Billing Software: Features to Check',
+    seoDescription: 'Mobile shop billing software explained: GST billing for phones, accessories barcode billing, variants, IMEI tracking questions and how to choose the right one.',
+    category: 'Billing',
+    date: '2026-12-30',
+    readingMinutes: 11,
+    excerpt: 'What a mobile shop needs from billing software: GST invoices, stock by model and variant, accessory scanning, IMEI tracking questions, repairs and a simple way to choose.',
+    tint: 'brand',
+    image: {
+      src: '/blog/mobile-shop-billing-software-guide.webp',
+      alt: 'Mobile shop billing software showing a GST bill for a smartphone and accessories with stock by colour and storage variant',
+      title: 'Mobile Shop Billing Software: GST, IMEI and Features to Check',
+      caption: 'A mobile shop bills a phone and its accessories together, and stock follows each variant (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'pos-billing-software', 'gst-billing-software', 'barcode-billing-software', 'inventory-management-software' ]
+  },
+  {
     slug: 'billing-software-with-inventory-guide',
     keyword: 'billing software with inventory',
     secondary: [

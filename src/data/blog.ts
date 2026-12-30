@@ -6,6 +6,131 @@ import { BLOG_META } from './blogMeta'
  * Titles, SEO fields, dates and cards live in blogMeta.ts. Add a post by adding an entry in both files.
  */
 const CONTENT: Record<string, BlogContent> = {
+  'mobile-shop-billing-software-guide': {
+    blocks: [
+      { type: 'p', text: '**Mobile shop billing software is billing software that helps a phone retailer create GST invoices quickly, bill accessories by barcode, track stock by model, colour and storage, and keep customer records, all from one system.** A mobile shop sells a few high-value items, such as smartphones, alongside many small ones, such as covers, chargers and tempered glass, and each needs a different kind of care at the counter. This guide explains what mobile shop billing software should do, the features to check, how GST billing works for a phone shop, whether you need IMEI tracking and how to choose the right mobile shop software.' },
+      { type: 'p', text: 'A common situation: a mobile shop in Salem sells 6 to 8 phones and 60 accessories on a busy day. Phone bills carry a high value and a customer who wants a proper GST invoice. Accessory bills are small and fast. The owner needs both to be accurate, and needs to know by the evening which models are running low. One notebook and one calculator cannot keep up with both.' },
+      { type: 'callout', title: 'Quick answer: mobile shop billing software at a glance', text: 'What it does: creates GST bills, applies HSN codes and tax, scans accessories, tracks stock by model, colour and storage, and records customers and payments. Check before buying: IMEI or serial number tracking, accessory barcode billing, variants, GST handling, repair or service billing, returns and reports. Honest note: LocalPOS does not track IMEI numbers per phone; if per-unit IMEI tracking is a must for you, choose a tool built for it.' },
+      { type: 'callout', title: 'How this guide treats LocalPOS', text: 'General advice and LocalPOS facts are kept apart. Everything said about LocalPOS comes from its own feature pages. LocalPOS does not currently track IMEI or serial numbers for each phone, and its pages do not describe repair job cards, warranty tracking or EMI handling, so none of these is claimed. Prices are not yet published. Tax rules change, so confirm GST rates and HSN codes with your chartered accountant.' },
+      { type: 'h2', text: 'What Is Mobile Shop Billing Software?' },
+      { type: 'p', text: '**Mobile shop billing software, also called mobile shop software or mobile shop management software, is a program that handles billing, stock and customer records for a shop that sells phones, accessories and sometimes repairs.** It creates the tax invoice, reduces stock when a bill is saved and keeps a record of who bought what.' },
+      { type: 'p', text: 'A general billing tool prints invoices. A mobile shop needs a bit more: stock that separates one model and colour from another, fast scanning for accessories, a clean GST invoice for a customer buying a costly phone, and a way to see which models sell and which sit on the shelf.' },
+      { type: 'h2', text: 'What Does a Mobile Shop Need from Billing Software?' },
+      { type: 'p', text: '**A mobile shop needs accurate GST invoices, stock by model and variant, fast accessory billing, customer and payment records, and reports, plus, for many shops, IMEI tracking and repair billing.** Use this table as a checklist.' },
+      { type: 'table', caption: 'Features a mobile shop needs from billing software', head: ['Need', 'Why it matters', 'What to check'], rows: [
+        ['GST invoice with HSN', 'High-value bills must be correct', 'HSN code and tax rate per item, CGST, SGST or IGST split'],
+        ['Stock by model, colour and storage', 'One model comes in many versions', 'Variants under one item, not duplicates'],
+        ['Barcode billing for accessories', 'Many small, fast sales', 'Scanner support and labels for loose items'],
+        ['IMEI or serial tracking', 'Warranty, returns and theft disputes', 'Is each unit tracked by its IMEI number?'],
+        ['Low-stock alerts', 'Popular models run out fast', 'A minimum quantity per item'],
+        ['Customer records', 'Repeat buyers and dues', 'Bills, returns and payments per customer'],
+        ['Returns and credit notes', 'Returns happen on costly items', 'Return recorded against the original bill'],
+        ['Repair or service billing', 'Many shops also repair', 'Service items or job cards'],
+        ['Reports', 'See best-selling models', 'Sales by item, date, customer and staff']
+      ] },
+      { type: 'h2', text: 'Mobile Shop Billing Software with IMEI: Do You Need It?' },
+      { type: 'p', text: '**IMEI tracking means recording the unique IMEI number of every phone you sell against its bill, so you can trace the exact unit for warranty, returns or disputes.** It matters most for shops that sell many phones, handle warranty claims often or deal with exchanges and used phones.' },
+      { type: 'p', text: 'Whether you need it depends on your business. Ask these questions:' },
+      { type: 'ul', items: [
+        '**How many phones do you sell in a month?** A high count makes manual IMEI notes hard to manage.',
+        '**Do customers come back for warranty or returns?** You then need to confirm that the unit was sold by you.',
+        '**Do you take exchanges or sell used phones?** Tracing each unit becomes important.',
+        '**Does your distributor or brand need serial numbers?** Some do for schemes and claims.'
+      ] },
+      { type: 'callout', title: 'LocalPOS and IMEI tracking', text: 'LocalPOS does not currently track IMEI or serial numbers for each phone. If per-unit IMEI tracking is essential for your shop, choose software built for it. If your main needs are fast GST billing, accessories, stock by model and variant, customer records and reports, a general billing system can fit, and many shops then keep IMEI numbers in their own register. Ask about this in any demo, whichever product you consider.' },
+      { type: 'h2', text: 'Mobile Phone Shop GST Billing: What to Check' },
+      { type: 'p', text: '**Mobile phone shop GST billing means every bill carries your GSTIN, the HSN code and GST rate of each item and the right tax split, and the invoice number follows a clean running series.** Phones and accessories can have different HSN codes and rates, so each item needs its own setup.' },
+      { type: 'ul', items: [
+        '**HSN code and GST rate per item.** Phones, chargers, cases and screen guards can differ. Confirm each with your accountant.',
+        '**CGST and SGST for same-state sales, IGST for other states.**',
+        '**B2B and B2C invoices.** A business buying phones needs its GSTIN on the bill.',
+        '**Tax-inclusive pricing,** since phone prices are quoted with tax included.',
+        '**Returns as credit notes.** A returned phone needs a document that reverses the tax. See our guide to [credit notes in GST](/blog/credit-note-in-gst-guide/).',
+        '**Special cases.** Second-hand goods and exchange offers can have special valuation rules. Ask your accountant before using them.'
+      ] },
+      { type: 'p', text: 'Our guide to the [GST invoice format in India](/blog/gst-invoice-format-in-india/) lists the fields a tax invoice needs, and the [GST invoice billing software guide](/blog/gst-invoice-billing-software-guide/) explains how software handles them.' },
+      { type: 'h2', text: 'Mobile Accessories Shop Billing Software: Fast Billing and Variants' },
+      { type: 'p', text: '**Mobile accessories shop billing software must make small sales fast: scan the item, bill it and move on.** A shop may sell dozens of cases, cables and chargers in an hour, each at a low price, so every second at the counter matters.' },
+      { type: 'ul', items: [
+        '**Barcode scanning:** scan the pack and the price and tax appear. See [barcode billing software](/features/barcode-billing-software/) and how [a barcode system works in a retail shop](/blog/how-a-barcode-system-works-in-a-retail-shop/).',
+        '**Variants:** a case for one model in several colours should be one item with variants.',
+        '**Labels for loose items:** print your own barcode labels when the supplier does not.',
+        '**Low-stock list:** chargers and cables sell all day, so alerts help you reorder in time.',
+        '**Combined bills:** a phone and its accessories on one invoice.'
+      ] },
+      { type: 'h2', text: 'Mobile Repair Shop Billing' },
+      { type: 'p', text: '**Mobile repair shop billing needs a way to bill labour and parts, record the customer’s device and issue, and track the job until delivery.** Some shops use service items on the bill. Others use job cards that move through stages.' },
+      { type: 'p', text: 'If repairs are a big part of your income, ask the vendor how a repair is recorded: whether it can be billed as a service, whether parts are deducted from stock and whether you can look up the job later. LocalPOS pages do not describe repair job cards, so ask about your exact process in a demo.' },
+      { type: 'h2', text: 'Mobile Shop Billing Software vs Excel' },
+      { type: 'p', text: '**An Excel sheet can list phones and prices, but it cannot bill, update stock on each sale or warn you when a model is low.** Many shops start with mobile shop software in Excel, then outgrow it.' },
+      { type: 'table', caption: 'Mobile shop software compared with an Excel sheet', head: ['Point', 'Excel sheet', 'Mobile shop billing software'], rows: [
+        ['Invoice', 'Typed or pasted by hand', 'Created at the counter with tax applied'],
+        ['Stock after a sale', 'Edited manually', 'Reduced when the bill is saved'],
+        ['Variants by model and colour', 'Many rows, easy to mix up', 'Variants under one item'],
+        ['Low-stock warning', 'None', 'Items below their minimum are listed'],
+        ['GST split', 'Formulas you maintain', 'Applied from the item setup'],
+        ['Customer history', 'Separate sheet', 'Bills, returns and payments per customer'],
+        ['Several staff or counters', 'File conflicts', 'Shared records']
+      ] },
+      { type: 'p', text: 'See our comparison of [Excel inventory management vs inventory software](/blog/excel-inventory-management-vs-inventory-software/) for more on this step.' },
+      { type: 'h2', text: 'Problems Mobile Shop Software Solves' },
+      { type: 'ul', items: [
+        '**Wrong or slow bills** from manual tax calculation.',
+        '**Stock confusion** between model, colour and storage versions.',
+        '**Missed reorders** of fast-selling accessories.',
+        '**Lost customer history,** such as who bought what and who owes money. See [how to collect pending payments](/blog/how-to-collect-pending-payments-from-customers/).',
+        '**No view of best sellers** until the monthly count.',
+        '**Dead stock** of old models. See [how to reduce dead stock](/blog/how-to-reduce-dead-stock-in-a-retail-shop/).'
+      ] },
+      { type: 'p', text: 'These are possible gains, not guaranteed results. Count your stock and clean your item list before you start, because software cannot fix wrong opening stock.' },
+      { type: 'h2', text: 'Questions to Ask Before You Buy Mobile Shop Billing Software' },
+      { type: 'table', caption: 'Questions to ask a mobile shop software vendor', head: ['Topic', 'Why it matters', 'What to ask'], rows: [
+        ['IMEI tracking', 'Warranty and traceability', 'Is each phone tracked by its IMEI number?'],
+        ['Variants', 'Model, colour and storage', 'Can one item carry all variants with separate stock?'],
+        ['Barcode and printer', 'Counter speed', 'Which scanners and printers work, and can I print labels?'],
+        ['Repairs', 'Service income', 'How are repairs and parts billed?'],
+        ['Returns and credit notes', 'Costly items come back', 'Are returns recorded against the original bill?'],
+        ['Data import and export', 'Move in and out', 'Can I import my items and export my records?'],
+        ['Internet and backups', 'Cloud tools need a connection', 'What happens when the internet drops, and how is data backed up?'],
+        ['Pricing and support', 'Real cost and help', 'What does the plan include, and who helps me?']
+      ] },
+      { type: 'h2', text: 'How to Choose the Best Mobile Shop Billing Software' },
+      { type: 'p', text: '**The best mobile shop billing software is the one that covers your must-have features, bills fast on your busiest day and is supported when something goes wrong.** A ranking written for another shop rarely fits yours.' },
+      { type: 'ol', items: [
+        '**Decide if IMEI tracking is essential,** because it narrows the choices quickly.',
+        '**List your other must-haves:** GST, barcode, variants, repairs, reports.',
+        '**Count your stock** so the opening balance is right.',
+        '**Ask for a demo with your own items,** including a phone with variants and an accessory.',
+        '**Test hard cases:** a phone return, a split payment, a B2B invoice.',
+        '**Compare data export, support and plan limits** in writing.',
+        '**Start at one counter,** then expand.'
+      ] },
+      { type: 'p', text: 'For broader guidance, read our posts on [billing software with inventory](/blog/billing-software-with-inventory-guide/), [online billing software](/blog/online-billing-software-guide/) and [how to choose the best POS billing software](/blog/how-to-choose-the-best-pos-billing-software/).' },
+      { type: 'h2', text: 'How LocalPOS Works for a Mobile Shop' },
+      { type: 'p', text: '**LocalPOS is billing and POS software that suits a mobile shop whose main needs are fast GST billing, accessory scanning, stock by variant, customer records and reports.** According to its [GST billing software](/features/gst-billing-software/) page, you set the HSN code and GST rate on each item and invoices split the tax into CGST and SGST, or IGST. Its [inventory management software](/features/inventory-management-software/) page describes variants and units, so sizes and colours sit under one item, stock that falls on every sale and rises on every purchase, low-stock alerts and stock adjustments with a reason.' },
+      { type: 'p', text: 'The [POS billing software](/features/pos-billing-software/) and [barcode billing software](/features/barcode-billing-software/) pages describe counter billing and barcode scanner support, and the [sales management software](/features/sales-management-software/) page says returns are recorded against the original bill. Customer records and [sales reports](/features/sales-reporting-software/) show who bought what and which items sell. See also the [retail billing software](/solutions/retail-billing-software/) page.' },
+      { type: 'callout', title: 'What this article does not claim', text: 'LocalPOS does not currently track IMEI or serial numbers per phone. Its pages also do not describe repair job cards, warranty tracking, EMI or finance handling, offline billing, a dedicated mobile app, e-invoice generation or GST return filing, so none is claimed here. Prices are not yet published; see the [pricing page](/pricing/) for updates.' },
+      { type: 'p', text: 'To see billing for phones and accessories with your own items, [book a LocalPOS demo](/book-a-demo/).' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'Mobile shop billing software should give you correct GST invoices, fast accessory billing, stock by model and variant, customer records and useful reports. Decide first whether you need per-unit IMEI tracking, because that decides which products qualify. Then check variants, barcode support, returns, repairs, data export and support, and test the software with your own items before you commit.' },
+      { type: 'h2', text: 'Frequently Asked Questions About Mobile Shop Billing Software' }
+    ],
+    faqTitle: 'Questions about mobile shop billing software',
+    faqs: [
+      { q: 'What is mobile shop billing software?', a: 'It is software that helps a phone retailer create GST invoices, bill accessories by barcode, track stock by model, colour and storage, and keep customer records. Some products also track IMEI numbers and repair jobs.' },
+      { q: 'What features should mobile shop software have?', a: 'Look for GST invoicing with HSN codes, variants for model, colour and storage, barcode billing for accessories, low-stock alerts, customer records, returns against the original bill, reports and, if you need it, IMEI tracking and repair billing.' },
+      { q: 'Do I need IMEI tracking in mobile shop billing software?', a: 'It depends. Shops with high phone volume, frequent warranty claims, exchanges or used phones benefit most. Others keep IMEI numbers in a register. Decide first, because it decides which products suit you.' },
+      { q: 'Does LocalPOS track IMEI numbers?', a: 'No. LocalPOS does not currently track IMEI or serial numbers for each phone. It suits mobile shops whose main needs are GST billing, accessory scanning, variants, stock, customers and reports. Ask about IMEI needs in any demo.' },
+      { q: 'How does GST billing work for a mobile phone shop?', a: 'Each item has an HSN code and GST rate, and the invoice splits tax into CGST and SGST for same-state sales or IGST for other states. B2B buyers need their GSTIN on the bill. Confirm rates and HSN with your accountant.' },
+      { q: 'Can billing software handle phone variants like colour and storage?', a: 'Good software lets one phone model carry variants such as colour and storage with separate stock for each. Check this in a demo with your own models, so you do not create duplicate items.' },
+      { q: 'Is there mobile accessories shop billing software with barcode scanning?', a: 'Yes. Billing software with barcode support lets you scan a case, cable or charger and bill it in one step. Confirm scanner support and label printing for loose items before you buy.' },
+      { q: 'How should a mobile repair shop bill customers?', a: 'A repair shop needs to bill labour and parts, record the device and issue and track the job. Some tools use service items on the bill, and others use job cards. Ask the vendor how repairs are handled.' },
+      { q: 'Can I use Excel instead of mobile shop software?', a: 'You can start with Excel, but it cannot bill, update stock on each sale or warn about low stock. Many shops outgrow it once phone and accessory sales grow.' },
+      { q: 'How do I handle a phone return in billing software?', a: 'A return should be recorded against the original bill so stock and tax are corrected together, with a credit note where GST applies. Check that your software supports this before you buy.' },
+      { q: 'How do I choose the best mobile shop billing software?', a: 'Decide whether you need IMEI tracking, list other must-have features, count your stock, ask for a demo with your own items, test a return and a variant, and compare support, data export and plan limits in writing.' },
+      { q: 'Does LocalPOS suit a mobile shop?', a: 'LocalPOS fits a mobile shop that needs GST billing, barcode scanning for accessories, variants, live stock, low-stock alerts, customer records and reports. It does not track IMEI numbers or repair jobs, so ask about those in a demo.' }
+    ]
+  },
   'billing-software-with-inventory-guide': {
     blocks: [
       { type: 'p', text: '**Billing software with inventory is a single system that prepares your bills and keeps your stock count up to date at the same time, so every sale reduces stock and every purchase adds to it without a second entry.** For a shop, wholesaler, restaurant or pharmacy, it replaces the separate bill book, stock register and purchase notes with one set of records. This guide explains what billing software with inventory does, how it differs from billing-only tools, the features to check, the questions to ask a vendor and how to choose the right billing and inventory software for your business.' },
