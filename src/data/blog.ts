@@ -6,6 +6,146 @@ import { BLOG_META } from './blogMeta'
  * Titles, SEO fields, dates and cards live in blogMeta.ts. Add a post by adding an entry in both files.
  */
 const CONTENT: Record<string, BlogContent> = {
+  'billing-software-for-garment-shop-guide': {
+    blocks: [
+      { type: 'p', text: '**Billing software for a garment shop is billing software that handles size and colour variants, prints barcode labels for each piece, creates GST invoices at the counter and keeps stock by style, size and colour, so you always know which shirt in which size is left.** A garment shop sells the same style in many sizes and colours, with seasons, discounts and returns on top. A normal invoice tool treats each combination as a separate item, and the item list becomes unmanageable. This guide explains what billing software for a garment shop should do, the features to check, how GST billing works for clothes, and how to choose the right billing software for a clothing store.' },
+      { type: 'p', text: 'A common situation: a readymade garment shop in Erode stocks one slim-fit shirt style in 3 colours and 5 sizes. That is 15 stock lines for a single style. A customer asks for a medium in navy. Without proper records, a staff member searches the racks. With variants and barcodes, the screen shows in a second that the navy medium is sold out and the white medium has 4 left.' },
+      { type: 'callout', title: 'Quick answer: billing software for garment shop at a glance', text: 'What it does: bills garments with GST, keeps stock by size and colour, prints barcode labels per variant and shows what sells. Check before buying: variants under one style, barcode label printing, fast scanning, GST and HSN handling, returns and exchanges, low-stock by size, reports for best sellers and slow movers, and data export. Best for: clothing stores, boutiques, readymade shops, textile showrooms and footwear shops that sell one style in many versions.' },
+      { type: 'callout', title: 'How this guide treats LocalPOS', text: 'General advice and LocalPOS facts are kept apart. Everything said about LocalPOS comes from its own feature pages. Anything those pages do not describe, such as exchange handling, offers and scheme engines, offline use, backups, a mobile app, seasonal analytics or prices, is not claimed and is listed as a question to ask in a demo. Tax rules change, so confirm GST rates and HSN codes with your chartered accountant.' },
+      { type: 'h2', text: 'What Is Billing Software for a Garment Shop?' },
+      { type: 'p', text: '**Billing software for a garment shop, also called garment shop billing software or billing software for clothing store businesses, is a billing and stock system built around the way clothes are sold: one style, many sizes and colours, high turnover of small bills and sharp seasons.** It creates the tax invoice, reduces the stock of the exact size and colour sold and records the customer.' },
+      { type: 'p', text: 'The key difference from a general tool is the variant. A shirt is one style, but the stock lives in its sizes and colours. Good software lets you create the style once and track each size and colour under it, instead of creating dozens of near-identical items.' },
+      { type: 'p', text: 'The same idea applies to boutique billing software, textile shop billing software that sells by the piece, readymade garments billing software for showrooms and footwear stores. If you sell the same thing in many versions, variant-based billing is the feature to put first.' },
+      { type: 'h2', text: 'What Does a Garment Shop Need from Billing Software?' },
+      { type: 'p', text: '**A garment shop needs variants for size and colour, barcode labels and scanning, GST invoices, discount handling, returns and exchanges, low-stock alerts by size and reports that show best sellers and slow movers.** Use this table as a checklist.' },
+      { type: 'table', caption: 'Features a garment shop needs from billing software', head: ['Need', 'Why it matters', 'What to check'], rows: [
+        ['Size and colour variants', 'One style has many versions', 'Variants under one item, with separate stock for each'],
+        ['Barcode labels', 'Each piece needs its own tag', 'Label printing per variant, scanner support'],
+        ['Fast counter billing', 'Festival rush, long queues', 'Scan and bill in seconds, held bills'],
+        ['GST invoice with HSN', 'Correct tax on every bill', 'HSN and GST rate per item, CGST, SGST or IGST split'],
+        ['Discounts', 'Offers and bargaining are routine', 'Item and bill-level discounts'],
+        ['Returns', 'Size mismatches come back often', 'Return recorded against the original bill'],
+        ['Low-stock by size', 'Popular sizes sell out first', 'A minimum quantity and a low-stock list'],
+        ['Customer records', 'Repeat buyers and dues', 'Bills, returns and payments per customer'],
+        ['Reports', 'Buy the right styles next season', 'Sales by item, date, customer and staff']
+      ] },
+      { type: 'h2', text: 'Size and Colour Variants: How Garment Stock Should Work' },
+      { type: 'p', text: '**Garment stock should be tracked as one style with variants, so every size and colour has its own quantity but the item list stays short.** This is the single biggest difference between good and poor billing software for a clothing store.' },
+      { type: 'table', caption: 'Example of size and colour variants for one shirt style', head: ['Colour', 'S', 'M', 'L', 'XL'], rows: [
+        ['Navy', '4', '0', '3', '2'],
+        ['White', '5', '4', '6', '3'],
+        ['Maroon', '2', '3', '1', '2']
+      ] },
+      { type: 'p', text: 'This is one item with 12 variants. The table is illustrative. Navy in medium shows zero, so the screen can tell staff immediately, and the low-stock list can flag maroon in large before it sells out. Without variants, you would create 12 separate items, and every report, price change and label becomes twelve times the work.' },
+      { type: 'ul', items: [
+        '**Create the style once** with its price, HSN code and tax.',
+        '**Add sizes and colours as variants,** each with opening stock.',
+        '**Print a label per variant** so the tag carries the right barcode.',
+        '**Scan at the counter,** and only that variant’s stock falls.',
+        '**Review by variant,** so you can see which sizes sell and which stay on the rack.'
+      ] },
+      { type: 'h2', text: 'GST Billing Software for Garment Shop: What to Check' },
+      { type: 'p', text: '**GST billing software for a garment shop should keep the HSN code and GST rate on each item, split tax into CGST and SGST or IGST by place of supply and handle returns with credit notes.** For clothing, the GST rate has depended on the value of each piece, and the slabs have been revised over time. Confirm the current rate for each price band with your accountant.' },
+      { type: 'ul', items: [
+        '**HSN code and GST rate per item,** set once and applied on every bill.',
+        '**Tax-inclusive pricing,** since garments are usually priced at MRP.',
+        '**CGST and SGST for same-state sales and IGST for other states.**',
+        '**B2B invoices for bulk buyers,** with the customer’s GSTIN.',
+        '**A running invoice series** with no gaps.',
+        '**Returns as credit notes,** with stock and tax corrected together. See our guide to [credit notes in GST](/blog/credit-note-in-gst-guide/).',
+        '**Tax reports** by rate and HSN for your accountant.'
+      ] },
+      { type: 'p', text: 'Our guides on the [GST invoice format in India](/blog/gst-invoice-format-in-india/) and [GST invoice billing software](/blog/gst-invoice-billing-software-guide/) explain the fields and features in more detail.' },
+      { type: 'h2', text: 'Barcode Labels for Garments' },
+      { type: 'p', text: '**Barcode labels let you tag each garment once and scan it at the counter, so the right size and colour is billed and its stock falls automatically.** Many garments arrive without a usable barcode, so the ability to print your own labels matters.' },
+      { type: 'ul', items: [
+        '**Label per variant:** the barcode identifies style, size and colour.',
+        '**Label content:** price, size and style name on a small tag.',
+        '**Printer fit:** check which label printers and sizes the software supports.',
+        '**Scanner support:** a USB scanner usually works like a keyboard.',
+        '**Reprinting:** damaged tags are common, so reprinting must be easy.'
+      ] },
+      { type: 'p', text: 'See [barcode billing software](/features/barcode-billing-software/) for how scanning fits the bill, and our guide on [how a barcode system works in a retail shop](/blog/how-a-barcode-system-works-in-a-retail-shop/) for setup.' },
+      { type: 'h2', text: 'Seasonal Stock and Dead Stock in a Clothing Store' },
+      { type: 'p', text: '**Clothing is seasonal, so unsold stock loses value quickly; billing software helps by showing which styles and sizes sell and which sit on the rack.** A festival or wedding season can empty popular sizes, while last season’s colours may never move.' },
+      { type: 'ol', items: [
+        '**Check sales by item** each week in season to see best sellers.',
+        '**Reorder popular sizes early,** using the low-stock list.',
+        '**Spot slow movers** a few weeks into the season and discount early.',
+        '**Count stock before and after the season** to catch differences.',
+        '**Plan next season’s buying** from what really sold.'
+      ] },
+      { type: 'p', text: 'Read more in our guide on [how to reduce dead stock in a retail shop](/blog/how-to-reduce-dead-stock-in-a-retail-shop/) and on [ABC analysis in inventory management](/blog/abc-analysis-in-inventory-management/).' },
+      { type: 'h2', text: 'Garment Shop Billing Software vs Excel' },
+      { type: 'p', text: '**An Excel sheet can list styles and quantities, but it cannot bill, update stock for each size on every sale or warn you when a size is low.** Many shops start there and outgrow it.' },
+      { type: 'table', caption: 'Garment shop billing software compared with an Excel sheet', head: ['Point', 'Excel sheet', 'Garment shop billing software'], rows: [
+        ['Size and colour stock', 'Many rows, easy to mix up', 'Variants under one style'],
+        ['Invoice', 'Typed or pasted', 'Created at the counter with tax applied'],
+        ['Stock after a sale', 'Edited by hand', 'Reduced when the bill is saved'],
+        ['Barcode labels', 'Not available', 'Printed per variant'],
+        ['Low-stock warning', 'None', 'Items below their minimum are listed'],
+        ['Best sellers', 'Manual counting', 'Sales reports by item and date'],
+        ['Several staff or counters', 'File conflicts', 'Shared records']
+      ] },
+      { type: 'p', text: 'See [moving from a stock register to software](/blog/moving-from-a-stock-register-to-software/) for a step-by-step switch.' },
+      { type: 'h2', text: 'Problems That Clothing Store Billing Software Solves' },
+      { type: 'ul', items: [
+        '**Searching the racks** for a size that the screen could have shown.',
+        '**Wrong stock after returns and size changes.**',
+        '**Slow billing at festival peaks** from handwritten bills and manual tax.',
+        '**Missed reorders** of fast sizes.',
+        '**Dead stock** of last season’s colours.',
+        '**Lost customer history,** such as who bought what and who owes money. See [how to collect pending payments](/blog/how-to-collect-pending-payments-from-customers/).'
+      ] },
+      { type: 'p', text: 'These are possible gains, not guaranteed results. Count your stock and set up your variants carefully before you start, because software cannot fix wrong opening stock.' },
+      { type: 'h2', text: 'Questions to Ask Before You Buy Billing Software for a Garment Shop' },
+      { type: 'table', caption: 'Questions to ask a garment shop billing software vendor', head: ['Topic', 'Why it matters', 'What to ask'], rows: [
+        ['Variants', 'Core of garment stock', 'Can one style carry all sizes and colours with separate stock?'],
+        ['Barcode labels', 'Every piece needs a tag', 'Can I print labels per variant, and which printers work?'],
+        ['Exchanges', 'Size swaps are routine', 'How is an exchange recorded, so stock and the bill stay right?'],
+        ['Discounts and offers', 'Offers drive sales', 'What discounts can be applied at item and bill level?'],
+        ['Returns and credit notes', 'GST needs a document', 'Is a return recorded against the original bill?'],
+        ['Import', 'Moving from Excel', 'Can I import my item list and opening stock?'],
+        ['Internet and backups', 'Cloud tools need a connection', 'What happens when the internet drops, and how is data backed up?'],
+        ['Pricing and support', 'Real cost and help', 'What does the plan include, and who helps me?']
+      ] },
+      { type: 'h2', text: 'How to Choose the Best Billing Software for Garment Shop in India' },
+      { type: 'p', text: '**The best billing software for a garment shop is the one that handles your variants properly, bills fast at the festival rush and is supported when something goes wrong.** A ranking written for another shop rarely fits yours, so test it with your own styles.' },
+      { type: 'ol', items: [
+        '**List your product types:** shirts, sarees, kidswear, footwear, accessories.',
+        '**Check how variants work** with one of your real styles.',
+        '**Test barcode labels:** print one, scan it, bill it.',
+        '**Run a return and an exchange** in the demo.',
+        '**Confirm GST handling** for your price bands with your accountant.',
+        '**Compare data export, support and plan limits** in writing.',
+        '**Start at one counter,** then expand to the rest.'
+      ] },
+      { type: 'p', text: 'For broader comparisons, read our guides on [billing software with inventory](/blog/billing-software-with-inventory-guide/), [online billing software](/blog/online-billing-software-guide/) and [the best billing software for small business](/blog/best-billing-software-for-small-business/).' },
+      { type: 'h2', text: 'How LocalPOS Works for a Garment Shop' },
+      { type: 'p', text: '**LocalPOS is billing and POS software that suits a garment shop because it handles sizes and colours as variants, supports barcode scanning and label printing and creates GST invoices.** According to its [barcode billing software](/features/barcode-billing-software/) page, clothing and footwear shops can handle sizes and colours as variants, so the item list stays tidy, and labels can be printed from LocalPOS for items without barcodes. Its [inventory management software](/features/inventory-management-software/) page describes variants and units, stock that falls on every sale and rises on every purchase, low-stock alerts and stock adjustments with a reason.' },
+      { type: 'p', text: 'On the tax side, the [GST billing software](/features/gst-billing-software/) page describes HSN codes, GST rates and the CGST, SGST or IGST split on each invoice. The [sales management software](/features/sales-management-software/) page says returns are recorded against the original bill, with stock and the customer’s balance adjusting together. See also [POS billing software](/features/pos-billing-software/), [sales reporting software](/features/sales-reporting-software/) and the [retail billing software](/solutions/retail-billing-software/) page.' },
+      { type: 'callout', title: 'What this article does not claim', text: 'LocalPOS pages do not describe exchange handling, an offers or scheme engine, seasonal analytics, offline billing, data backups, a dedicated mobile app, e-invoice (IRN) generation or GST return filing, so none is claimed here. Prices are not yet published; see the [pricing page](/pricing/) for updates. Ask about each of these in a demo if they matter to you.' },
+      { type: 'p', text: 'To see variants, labels and billing with your own styles, [book a LocalPOS demo](/book-a-demo/).' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'Billing software for a garment shop should keep one style with many sizes and colours, print barcode labels, bill fast with correct GST and show what sells. Test variants and labels with your own styles, run a return and an exchange in the demo, confirm GST handling with your accountant and compare support, data export and plan limits before you commit.' },
+      { type: 'h2', text: 'Frequently Asked Questions About Billing Software for Garment Shop' }
+    ],
+    faqTitle: 'Questions about billing software for garment shops',
+    faqs: [
+      { q: 'What is billing software for a garment shop?', a: 'It is software that creates GST bills, keeps stock by size and colour, prints barcode labels per piece and shows what sells. It is built for shops that sell the same style in many versions, such as clothing stores and boutiques.' },
+      { q: 'What features should a garment shop billing software have?', a: 'Look for size and colour variants, barcode label printing and scanning, GST invoices with HSN codes, discounts, returns against the original bill, low-stock alerts by size, customer records and reports for best sellers and slow movers.' },
+      { q: 'How should size and colour stock be managed?', a: 'Create each style once and add sizes and colours as variants, each with its own stock. This keeps the item list short, lets you see exactly which size is low and avoids duplicate items for every combination.' },
+      { q: 'Is there GST billing software for garment shops?', a: 'Yes. Good GST billing software for a garment shop stores the HSN code and GST rate per item, splits tax into CGST and SGST or IGST, keeps a running invoice series and records returns as credit notes. Confirm current rates with your accountant.' },
+      { q: 'Can billing software print barcode labels for clothes?', a: 'Many can. You create the item with its variants, then print a label per size and colour, and scan it at the counter. Check which label printers and sizes the software supports before you buy.' },
+      { q: 'Is there billing software for a clothing store that is also suitable for a boutique?', a: 'Yes. A boutique has the same needs: variants, GST billing, customer records and stock by piece. If you also take orders or alterations, ask the vendor how those are recorded.' },
+      { q: 'Can I use Excel instead of garment shop billing software?', a: 'You can start with Excel, but it cannot bill, reduce the stock of a specific size on each sale or warn about low stock. Most shops outgrow it as sizes, colours and daily bills increase.' },
+      { q: 'How do I handle returns and exchanges in billing software?', a: 'A return should be recorded against the original bill so stock and tax are corrected together, with a credit note where GST applies. Exchanges are handled differently by each product, so test one in a demo.' },
+      { q: 'How can billing software help reduce dead stock in a clothing store?', a: 'Sales reports show which styles and sizes sell and which sit on the rack, so you can discount slow items early and reorder fast ones. It will not fix buying mistakes, but it makes them visible sooner.' },
+      { q: 'How do I choose the best billing software for a garment shop?', a: 'List your product types, test variants with a real style, print and scan a label, run a return and an exchange, confirm GST handling with your accountant and compare support, data export and plan limits in writing.' },
+      { q: 'Does billing software for a garment shop work for textile and footwear shops?', a: 'Often yes. Footwear shops use size and colour variants the same way. A textile shop selling by the metre also needs units such as metres, so check unit support in a demo.' },
+      { q: 'Does LocalPOS suit a garment shop?', a: 'LocalPOS handles sizes and colours as variants, supports barcode scanning and label printing, creates GST invoices and records returns against the original bill. Its pages do not describe exchange handling or an offers engine, so ask about those in a demo.' }
+    ]
+  },
   'mobile-shop-billing-software-guide': {
     blocks: [
       { type: 'p', text: '**Mobile shop billing software is billing software that helps a phone retailer create GST invoices quickly, bill accessories by barcode, track stock by model, colour and storage, and keep customer records, all from one system.** A mobile shop sells a few high-value items, such as smartphones, alongside many small ones, such as covers, chargers and tempered glass, and each needs a different kind of care at the counter. This guide explains what mobile shop billing software should do, the features to check, how GST billing works for a phone shop, whether you need IMEI tracking and how to choose the right mobile shop software.' },

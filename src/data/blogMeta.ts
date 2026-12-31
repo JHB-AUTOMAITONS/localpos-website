@@ -6,6 +6,41 @@ import type { BlogCategory, BlogPostMeta } from './types'
  */
 export const BLOG_META: BlogPostMeta[] = [
   {
+    slug: 'billing-software-for-garment-shop-guide',
+    keyword: 'billing software for garment shop',
+    secondary: [
+      'garment shop billing software',
+      'billing software for clothing store',
+      'best billing software for garment shop',
+      'best billing software for garment shop in India',
+      'GST billing software for garment shop',
+      'readymade garments billing software',
+      'boutique billing software',
+      'textile shop billing software',
+      'size and colour variants',
+      'barcode labels',
+      'low-stock alerts',
+      'dead stock'
+    ],
+    title: 'Billing Software for Garment Shop: Variants, GST and Features to Check',
+    seoTitle: 'Billing Software for Garment Shop: Features to Check',
+    seoDescription: 'Billing software for garment shop explained: size and colour variants, barcode labels, GST billing, returns and how to choose the right clothing store software.',
+    category: 'Billing',
+    date: '2026-12-31',
+    readingMinutes: 11,
+    excerpt: 'What a garment shop needs from billing software: size and colour variants, barcode labels, GST invoices, returns, seasonal stock and a simple way to choose.',
+    tint: 'gold',
+    image: {
+      src: '/blog/billing-software-for-garment-shop-guide.webp',
+      alt: 'Billing software for garment shop showing a size and colour stock grid with a barcode label and a GST bill',
+      title: 'Billing Software for Garment Shop: Variants, GST and Features to Check',
+      caption: 'One shirt style, many sizes and colours: stock is tracked per variant and each piece carries its own barcode label (illustration).',
+      width: 1600,
+      height: 900
+    },
+    relatedFeatures: [ 'pos-billing-software', 'barcode-billing-software', 'inventory-management-software', 'gst-billing-software' ]
+  },
+  {
     slug: 'mobile-shop-billing-software-guide',
     keyword: 'mobile shop billing software',
     secondary: [
